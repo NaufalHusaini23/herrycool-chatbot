@@ -1,0 +1,202 @@
+[
+  {
+    "id": "KMP-001",
+    "nama": "Kompresor AC Rotary 1 PK CoolMax CM-100",
+    "merek": "CoolMax (merek fiktif)",
+    "kategori": "Kompresor AC",
+    "deskripsi": "Kompresor rotary untuk AC split 1 PK, cocok untuk penggantian unit pada ruangan kecil sampai sedang.",
+    "spesifikasi": {
+      "kapasitas": "1 PK (sekitar 9.000 BTU/h)",
+      "tipe": "Rotary",
+      "refrigeran": "R32",
+      "daya": "750 W",
+      "garansi": "6 bulan"
+    },
+    "kelebihan": [
+      "Ukuran ringkas dan mudah dipasang",
+      "Konsumsi daya relatif rendah",
+      "Harga lebih terjangkau"
+    ],
+    "keterbatasan": [
+      "Tidak cocok untuk ruangan besar",
+      "Garansi lebih singkat dibanding produk lain"
+    ],
+    "harga_rp": 1450000,
+    "stok": 5,
+    "sumber": "DATA DUMMY buatan tim. Ganti dengan data stok asli Herry Cool dan datasheet resmi.",
+    "cocok_untuk": [
+      "Kamar tidur atau ruang kerja berukuran kecil",
+      "Penggantian kompresor pada AC split 1 PK",
+      "Pembeli dengan anggaran terbatas"
+    ]
+  },
+  {
+    "id": "KMP-002",
+    "nama": "Kompresor AC Rotary 1,5 PK FrostTech FT-150",
+    "merek": "FrostTech (merek fiktif)",
+    "kategori": "Kompresor AC",
+    "deskripsi": "Kompresor rotary 1,5 PK untuk ruangan sedang, dengan garansi lebih panjang.",
+    "spesifikasi": {
+      "kapasitas": "1,5 PK (sekitar 12.000 BTU/h)",
+      "tipe": "Rotary",
+      "refrigeran": "R32",
+      "daya": "1.050 W",
+      "garansi": "12 bulan"
+    },
+    "kelebihan": [
+      "Kapasitas lebih besar",
+      "Garansi 12 bulan",
+      "Cocok untuk penggantian AC 1,5 PK"
+    ],
+    "keterbatasan": [
+      "Harga lebih tinggi",
+      "Konsumsi daya lebih besar"
+    ],
+    "harga_rp": 2100000,
+    "stok": 0,
+    "sumber": "DATA DUMMY buatan tim. Ganti dengan data stok asli Herry Cool dan datasheet resmi.",
+    "cocok_untuk": [
+      "Ruang keluarga atau ruang kerja berukuran sedang",
+      "Penggantian kompresor pada AC split 1,5 PK",
+      "Pembeli yang mementingkan garansi lebih panjang"
+    ]
+  },
+  {
+    "id": "FRN-001",
+    "nama": "Freon R32 Tabung 3 Kg PolarGas",
+    "merek": "PolarGas (merek fiktif)",
+    "kategori": "Freon",
+    "deskripsi": "Refrigeran R32 untuk pengisian dan perbaikan AC split yang memakai refrigeran R32.",
+    "spesifikasi": {
+      "jenis": "R32",
+      "isi": "3 kg",
+      "kemasan": "Tabung",
+      "catatan": "Hanya untuk AC yang memang memakai R32"
+    },
+    "kelebihan": [
+      "Efisiensi pendinginan baik",
+      "Kemasan 3 kg praktis dibawa teknisi"
+    ],
+    "keterbatasan": [
+      "Tidak boleh dicampur dengan jenis refrigeran lain",
+      "Pengisian sebaiknya oleh teknisi"
+    ],
+    "harga_rp": 850000,
+    "stok": 12,
+    "sumber": "DATA DUMMY buatan tim. Ganti dengan data stok asli Herry Cool dan datasheet resmi."
+  },
+  {
+    "id": "PIP-001",
+    "nama": "Pipa AC Tembaga 1/4 + 3/8 Inch Gulungan 15 Meter",
+    "merek": "CuLine (merek fiktif)",
+    "kategori": "Pipa AC",
+    "deskripsi": "Sepasang pipa tembaga untuk instalasi AC split, sudah dilapisi insulasi.",
+    "spesifikasi": {
+      "diameter": "1/4 inch dan 3/8 inch",
+      "panjang": "15 meter",
+      "material": "Tembaga",
+      "insulasi": "Ada"
+    },
+    "kelebihan": [
+      "Sepasang sudah berinsulasi",
+      "Cocok untuk AC 0,5 sampai 1 PK"
+    ],
+    "keterbatasan": [
+      "Tidak cocok untuk AC berkapasitas besar"
+    ],
+    "harga_rp": 780000,
+    "stok": 8,
+    "sumber": "DATA DUMMY buatan tim. Ganti dengan data stok asli Herry Cool dan datasheet resmi."
+  },
+  {
+    "id": "KBL-001",
+    "nama": "Kabel Power NYYHY 3x1,5 mm Per Meter",
+    "merek": "VoltLink (merek fiktif)",
+    "kategori": "Kabel Power",
+    "deskripsi": "Kabel power fleksibel untuk sambungan unit indoor dan outdoor AC.",
+    "spesifikasi": {
+      "tipe": "NYYHY",
+      "jumlah_inti": "3",
+      "luas_penampang": "1,5 mm2",
+      "satuan_jual": "Per meter"
+    },
+    "kelebihan": [
+      "Fleksibel dan mudah ditarik",
+      "Dijual per meter, bisa sesuai kebutuhan"
+    ],
+    "keterbatasan": [
+      "Untuk AC daya besar perlu penampang lebih besar"
+    ],
+    "harga_rp": 14000,
+    "stok": 200,
+    "sumber": "DATA DUMMY buatan tim. Ganti dengan data stok asli Herry Cool dan datasheet resmi."
+  },
+  {
+    "id": "DKT-001",
+    "nama": "Daktip Pipa AC Tembaga 3/8 Inch Per Meter",
+    "merek": "CuLine (merek fiktif)",
+    "kategori": "Pipa AC",
+    "deskripsi": "Pipa tembaga 3/8 inch dijual per meter, untuk perpanjangan atau perbaikan instalasi AC split.",
+    "spesifikasi": {
+      "diameter": "3/8 inch",
+      "material": "Tembaga",
+      "satuan_jual": "Per meter",
+      "insulasi": "Tidak termasuk"
+    },
+    "kelebihan": [
+      "Bisa dibeli sesuai panjang kebutuhan",
+      "Cocok untuk perbaikan sambungan"
+    ],
+    "keterbatasan": [
+      "Insulasi dibeli terpisah"
+    ],
+    "harga_rp": 42000,
+    "stok": 60,
+    "sumber": "DATA DUMMY buatan tim. Ganti dengan data stok asli Herry Cool dan datasheet resmi."
+  },
+  {
+    "id": "SLG-001",
+    "nama": "Selang Drain AC Fleksibel 5/8 Inch Gulungan 20 Meter",
+    "merek": "AquaFlex (merek fiktif)",
+    "kategori": "Selang Drain",
+    "deskripsi": "Selang pembuangan air kondensasi AC split, fleksibel dan tahan tekukan.",
+    "spesifikasi": {
+      "diameter": "5/8 inch",
+      "panjang": "20 meter",
+      "material": "PVC fleksibel"
+    },
+    "kelebihan": [
+      "Fleksibel dan mudah dipasang",
+      "Panjang 20 meter cukup untuk instalasi umum"
+    ],
+    "keterbatasan": [
+      "Tidak tahan panas ekstrem"
+    ],
+    "harga_rp": 95000,
+    "stok": 14,
+    "sumber": "DATA DUMMY buatan tim. Ganti dengan data stok asli Herry Cool dan datasheet resmi."
+  },
+  {
+    "id": "CHM-001",
+    "nama": "Cairan Pembersih Evaporator AC 500 ml CleanCool",
+    "merek": "CleanCool (merek fiktif)",
+    "kategori": "Chemical AC",
+    "deskripsi": "Cairan pembersih untuk evaporator AC split, membantu menghilangkan debu dan kotoran pada sirip.",
+    "spesifikasi": {
+      "isi": "500 ml",
+      "kemasan": "Botol semprot",
+      "catatan": "Gunakan sesuai petunjuk pada kemasan"
+    },
+    "kelebihan": [
+      "Praktis dengan botol semprot",
+      "Mudah dipakai teknisi"
+    ],
+    "keterbatasan": [
+      "Bukan pengganti servis menyeluruh",
+      "Gunakan sarung tangan saat memakai"
+    ],
+    "harga_rp": 48000,
+    "stok": 0,
+    "sumber": "DATA DUMMY buatan tim. Ganti dengan data stok asli Herry Cool dan datasheet resmi."
+  }
+]
