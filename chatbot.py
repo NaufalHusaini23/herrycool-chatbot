@@ -31,7 +31,14 @@ BASE_DIR = Path(__file__).parent
 # ---------------------------------------------------------------------------
 def load_products():
     """Baca products.json lalu kembalikan daftar produk (list of dict)."""
-    with open(BASE_DIR / "products.json", encoding="utf-8") as f:
+    lokasi = BASE_DIR / "products.json"
+    if not lokasi.exists():
+        raise SystemExit(
+            f"File products.json tidak ditemukan di folder:\n  {BASE_DIR}\n"
+            "Salin products.json ke folder yang sama dengan chatbot.py, "
+            "lalu jalankan ulang."
+        )
+    with open(lokasi, encoding="utf-8") as f:
         return json.load(f)
 
 

@@ -17,6 +17,7 @@ Mode contoh tanpa Gemini (tidak butuh API key, tidak memakai kuota):
 """
 
 import os
+import secrets
 import threading
 import time
 from collections import defaultdict, deque
@@ -25,9 +26,10 @@ from pathlib import Path
 from typing import Literal, Optional
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request, Security
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, Field, field_validator
 
 import chatbot
@@ -40,7 +42,18 @@ load_dotenv(BASE_DIR / ".env")
 MOCK_MODE = os.getenv("MOCK_MODE", "0") == "1"
 
 # Batas permintaan per alamat IP per menit. Melindungi kuota gratis Gemini.
+# Catatan: kalau API dipanggil oleh back-end website, semua pelanggan terlihat berasal dari
+# SATU alamat IP (milik back-end), jadi angka ini berlaku untuk seluruh pengunjung sekaligus.
+# Atur sesuai perkiraan lalu lintas. Nilai 0 = pembatas dimatikan.
 BATAS_PER_MENIT = int(os.getenv("RATE_LIMIT_PER_MINUTE", "20"))
+
+# Kunci rahasia. Kalau diisi, setiap permintaan ke /chat wajib membawa header
+# "X-API-Key: <kunci>". Wajib diisi saat API sudah online, supaya orang asing tidak
+# bisa menghabiskan kuota Gemini Anda. Kosong = tanpa kunci (untuk pengembangan lokal).
+API_TOKEN = os.getenv("API_TOKEN", "")
+
+# Halaman /demo hanya untuk pengembangan lokal. Matikan saat online (ENABLE_DEMO=0).
+ENABLE_DEMO = os.getenv("ENABLE_DEMO", "1") == "1"
 
 PRODUCTS = chatbot.load_products()
 _client = None
@@ -147,6 +160,21 @@ class SambutanResponse(BaseModel):
 
 
 # ---------------------------------------------------------------------------
+# Pemeriksaan kunci rahasia
+# ---------------------------------------------------------------------------
+_header_kunci = APIKeyHeader(name="X-API-Key", auto_error=False, description="Kunci rahasia (API_TOKEN)")
+
+
+def cek_kunci(kunci: Optional[str] = Security(_header_kunci)):
+    """Tolak permintaan tanpa kunci yang benar, kalau API_TOKEN diaktifkan."""
+    if not API_TOKEN:
+        return
+    # compare_digest membandingkan dengan waktu konstan (lebih aman dari == biasa).
+    if not kunci or not secrets.compare_digest(kunci.encode(), API_TOKEN.encode()):
+        raise HTTPException(status_code=401, detail="Kunci API tidak valid atau tidak disertakan.")
+
+
+# ---------------------------------------------------------------------------
 # Pembatas laju sederhana (di memori, per alamat IP)
 # ---------------------------------------------------------------------------
 _log_permintaan = defaultdict(deque)
@@ -154,6 +182,8 @@ _kunci_laju = threading.Lock()
 
 
 def batasi_laju(request: Request):
+    if BATAS_PER_MENIT <= 0:
+        return
     ip = request.client.host if request.client else "tidak-diketahui"
     sekarang = time.time()
     with _kunci_laju:
@@ -199,11 +229,13 @@ def produk_terkait(riwayat, message, product_id):
 # ---------------------------------------------------------------------------
 @app.get("/", include_in_schema=False)
 def beranda():
-    return RedirectResponse("/demo")
+    return RedirectResponse("/demo" if ENABLE_DEMO else "/docs")
 
 
 @app.get("/demo", include_in_schema=False)
 def demo():
+    if not ENABLE_DEMO:
+        raise HTTPException(status_code=404, detail="Halaman demo dimatikan.")
     return FileResponse(BASE_DIR / "demo.html")
 
 
@@ -217,7 +249,12 @@ def greeting():
     return {"greeting": chatbot.SAMBUTAN}
 
 
-@app.post("/chat", response_model=ChatResponse, summary="Kirim pesan pelanggan, terima jawaban bot")
+@app.post(
+    "/chat",
+    response_model=ChatResponse,
+    summary="Kirim pesan pelanggan, terima jawaban bot",
+    dependencies=[Depends(cek_kunci)],
+)
 def chat(req: ChatRequest, request: Request):
     # Dibuat "def" biasa (bukan async) supaya FastAPI menjalankannya di thread terpisah.
     # Pemanggilan Gemini bisa memakan beberapa detik dan tidak boleh memblokir pengguna lain.
