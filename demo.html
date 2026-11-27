@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herry Cool: contoh widget chat</title>
+<style>
+  :root {
+    --ink: #12262f;
+    --muted: #5a6f78;
+    --page: #eef3f5;
+    --surface: #ffffff;
+    --primary: #0b6e80;
+    --primary-dark: #095866;
+    --bot-bg: #e4ecef;
+    --line: #d3dee3;
+    --notice: #7a4a0d;
+    --notice-bg: #fbf1de;
+    --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: var(--font); color: var(--ink); background: var(--page); line-height: 1.5; }
+  :focus-visible { outline: 3px solid #f2a93b; outline-offset: 2px; }
+
+  /* ---- halaman toko contoh (hanya latar, bukan bagian widget) ---- */
+  .site-header { background: var(--surface); border-bottom: 1px solid var(--line); padding: 16px 24px; }
+  .site-header strong { font-size: 20px; }
+  .site-header span { color: var(--muted); margin-left: 10px; }
+  .site-main { max-width: 640px; margin: 64px auto; padding: 0 24px; }
+  .site-main h1 { font-size: 28px; line-height: 1.25; margin: 0 0 12px; }
+  .site-main p { color: var(--muted); margin: 0 0 12px; max-width: 60ch; }
+
+  /* ---- tombol chat ---- */
+  .chat-fab {
+    position: fixed; right: 24px; bottom: 24px; width: 60px; height: 60px; border-radius: 50%;
+    border: 0; background: var(--primary); color: #fff; cursor: pointer;
+    display: grid; place-items: center; box-shadow: 0 6px 18px rgba(11, 110, 128, .4);
+    transition: background .15s, transform .15s;
+  }
+  .chat-fab:hover { background: var(--primary-dark); }
+  .chat-fab:active { transform: scale(.95); }
+  .chat-fab svg { width: 28px; height: 28px; }
+
+  /* ---- jendela chat ---- */
+  .chat-panel {
+    position: fixed; right: 24px; bottom: 96px; width: 380px; max-width: calc(100vw - 32px);
+    height: 560px; max-height: calc(100vh - 120px);
+    background: var(--surface); border-radius: 16px; border: 1px solid var(--line);
+    box-shadow: 0 18px 48px rgba(18, 38, 47, .22);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .chat-panel[hidden] { display: none; }
+  .chat-panel.is-opening { animation: buka .18s ease-out; }
+  @keyframes buka { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .chat-head { background: var(--primary); color: #fff; padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
+  .chat-head .title { flex: 1; min-width: 0; }
+  .chat-head .title b { display: block; font-size: 16px; line-height: 1.2; }
+  .chat-head .title small { opacity: .85; font-size: 13px; }
+  .chat-close { background: transparent; border: 0; color: #fff; cursor: pointer; font-size: 26px; line-height: 1; padding: 2px 8px; border-radius: 8px; }
+  .chat-close:hover { background: rgba(255, 255, 255, .16); }
+
+  .chat-body { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #f8fafb; }
+  .msg { max-width: 86%; padding: 10px 13px; border-radius: 14px; font-size: 15px; overflow-wrap: anywhere; }
+  .msg p { margin: 0 0 8px; }
+  .msg p:last-child, .msg ul:last-child { margin-bottom: 0; }
+  .msg ul { margin: 0 0 8px; padding-left: 20px; }
+  .msg.bot { align-self: flex-start; background: var(--bot-bg); border-bottom-left-radius: 4px; }
+  .msg.user { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 4px; white-space: pre-wrap; }
+  .notice { align-self: stretch; background: var(--notice-bg); color: var(--notice); border-radius: 10px; padding: 9px 12px; font-size: 14px; }
+
+  .chips { align-self: flex-start; max-width: 92%; display: flex; flex-direction: column; gap: 6px; }
+  .chip { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; font-size: 13px; }
+  .chip b { display: block; font-weight: 600; }
+  .chip span { color: var(--muted); }
+  .chip .habis { color: #a33a2a; }
+
+  .typing { align-self: flex-start; background: var(--bot-bg); border-radius: 14px; border-bottom-left-radius: 4px; padding: 13px 14px; display: flex; gap: 5px; }
+  .typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: kedip 1.1s infinite ease-in-out; }
+  .typing i:nth-child(2) { animation-delay: .15s; }
+  .typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes kedip { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+
+  .chat-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); background: var(--surface); }
+  .chat-form input { flex: 1; min-width: 0; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+  .chat-form button { font: inherit; font-weight: 600; background: var(--primary); color: #fff; border: 0; border-radius: 10px; padding: 0 16px; cursor: pointer; }
+  .chat-form button:hover:not(:disabled) { background: var(--primary-dark); }
+  .chat-form button:disabled, .chat-form input:disabled { opacity: .55; cursor: not-allowed; }
+
+  @media (max-width: 480px) {
+    .chat-panel { inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; border-radius: 0; border: 0; }
+    .chat-fab { right: 16px; bottom: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chat-panel.is-opening, .typing i { animation: none; }
+    .chat-fab { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header"><strong>Herry Cool</strong><span>Suku cadang AC</span></header>
+<main class="site-main">
+  <h1>Halaman toko contoh</h1>
+  <p>Halaman ini hanya latar untuk melihat tampilan chat. Klik ikon pesan di pojok kanan bawah untuk memulai.</p>
+  <p>Data produk yang dipakai masih data contoh (dummy).</p>
+</main>
+
+<button class="chat-fab" id="fab" type="button" aria-label="Buka chat" aria-expanded="false" aria-controls="panel">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.8 8.8 0 0 1-3.6-.8L3 21l1.9-5.1A8.4 8.4 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5z"/>
+  </svg>
+</button>
+
+<section class="chat-panel" id="panel" role="dialog" aria-label="Chat dengan Herry Cool" hidden>
+  <div class="chat-head">
+    <div class="title"><b>Herry Cool</b><small>Asisten virtual</small></div>
+    <button class="chat-close" id="close" type="button" aria-label="Tutup chat">&times;</button>
+  </div>
+  <div class="chat-body" id="body" aria-live="polite"></div>
+  <form class="chat-form" id="form" autocomplete="off">
+    <input id="input" type="text" maxlength="500" placeholder="Tulis pertanyaan Anda" aria-label="Pesan Anda">
+    <button id="send" type="submit">Kirim</button>
+  </form>
+</section>
+
+<script>
+  // Kosong = API ada di server yang sama dengan halaman ini.
+  // Untuk website sungguhan, isi dengan alamat API, misalnya "https://api.contoh.com".
+  const API = "";
+  const MAKS_RIWAYAT = 12;                  // jumlah pesan terakhir yang dikirim ulang ke server
+  const SAMBUTAN_CADANGAN = "Selamat datang di Herry Cool! Ada yang bisa kami bantu?";
+
+  const $ = (id) => document.getElementById(id);
+  const fab = $("fab"), panel = $("panel"), body = $("body"), form = $("form"), input = $("input"), sendBtn = $("send");
+  const state = { history: [], busy: false, greeted: false };
+
+  // ---- menampilkan teks dengan aman: escape HTML dulu, baru ubah **tebal** dan daftar berpoin ----
+  function esc(s) {
+    return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  function renderTeks(teks) {
+    let html = "", dalamDaftar = false;
+    for (const baris of esc(teks).split("\n")) {
+      const tebal = baris.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      const poin = tebal.match(/^\s*[*\-]\s+(.*)$/);
+      if (poin) {
+        if (!dalamDaftar) { html += "<ul>"; dalamDaftar = true; }
+        html += "<li>" + poin[1] + "</li>";
+      } else {
+        if (dalamDaftar) { html += "</ul>"; dalamDaftar = false; }
+        if (tebal.trim()) html += "<p>" + tebal + "</p>";
+      }
+    }
+    return dalamDaftar ? html + "</ul>" : html;
+  }
+  const rupiah = (n) => "Rp" + Number(n).toLocaleString("id-ID");
+
+  function turunkan() { body.scrollTop = body.scrollHeight; }
+  function tambah(el) { body.appendChild(el); turunkan(); return el; }
+  function buat(tag, kelas, teks) {
+    const el = document.createElement(tag);
+    el.className = kelas;
+    if (teks !== undefined) el.textContent = teks;
+    return el;
+  }
+
+  function tampilUser(teks) { tambah(buat("div", "msg user", teks)); }
+  function tampilNotice(teks) { tambah(buat("div", "notice", teks)); }
+  function tampilTyping() {
+    const el = buat("div", "typing");
+    el.setAttribute("aria-label", "Bot sedang mengetik");
+    el.innerHTML = "<i></i><i></i><i></i>";
+    return tambah(el);
+  }
+  function tampilBot(teks, produk) {
+    const el = buat("div", "msg bot");
+    el.innerHTML = renderTeks(teks);
+    tambah(el);
+    if (produk && produk.length) {
+      const chips = buat("div", "chips");
+      for (const p of produk.slice(0, 2)) {   // urutan sudah dari yang paling relevan
+        const chip = buat("div", "chip");
+        const nama = buat("b", "", p.name);
+        const info = buat("span", p.stock > 0 ? "" : "habis",
+          rupiah(p.price_rp) + " | " + (p.stock > 0 ? "stok " + p.stock : "stok habis"));
+        chip.append(nama, info);
+        chips.appendChild(chip);
+      }
+      tambah(chips);
+    }
+  }
+
+  function atur(sibuk) {
+    state.busy = sibuk;
+    input.disabled = sibuk;
+    sendBtn.disabled = sibuk;
+  }
+
+  // ---- buka dan tutup ----
+  async function buka() {
+    panel.hidden = false;
+    panel.classList.add("is-opening");
+    fab.setAttribute("aria-expanded", "true");
+    fab.setAttribute("aria-label", "Tutup chat");
+    if (!state.greeted) {
+      state.greeted = true;
+      let sambutan = SAMBUTAN_CADANGAN;
+      try {
+        const r = await fetch(API + "/greeting");
+        if (r.ok) sambutan = (await r.json()).greeting;
+      } catch (e) { /* pakai sambutan cadangan */ }
+      tampilBot(sambutan);
+    }
+    input.focus();
+  }
+  function tutup() {
+    panel.hidden = true;
+    panel.classList.remove("is-opening");
+    fab.setAttribute("aria-expanded", "false");
+    fab.setAttribute("aria-label", "Buka chat");
+    fab.focus();
+  }
+  fab.addEventListener("click", () => (panel.hidden ? buka() : tutup()));
+  $("close").addEventListener("click", tutup);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) tutup(); });
+
+  // ---- kirim pesan ----
+  async function kirim(teks) {
+    atur(true);
+    tampilUser(teks);
+    const typing = tampilTyping();
+    try {
+      const res = await fetch(API + "/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: teks, history: state.history }),
+      });
+      typing.remove();
+      if (res.status === 429) {
+        const d = await res.json();
+        tampilNotice(d.detail);
+      } else if (!res.ok) {
+        tampilNotice("Pesan tidak bisa diproses. Periksa isi pesan, lalu coba lagi.");
+      } else {
+        const d = await res.json();
+        tampilBot(d.answer, d.status === "ok" ? d.related_products : []);
+        if (d.status === "ok") {   // gangguan tidak dimasukkan ke riwayat percakapan
+          state.history.push({ role: "user", content: teks }, { role: "assistant", content: d.answer });
+          state.history = state.history.slice(-MAKS_RIWAYAT);
+        }
+      }
+    } catch (e) {
+      typing.remove();
+      tampilNotice("Tidak bisa terhubung ke server. Pastikan server API berjalan, lalu coba lagi.");
+    } finally {
+      atur(false);
+      input.focus();
+    }
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const teks = input.value.trim();
+    if (!teks || state.busy) return;
+    input.value = "";
+    kirim(teks);
+  });
+</script>
+</body>
+</html>
