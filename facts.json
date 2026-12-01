@@ -1,0 +1,1242 @@
+[
+  {
+    "id": "F001",
+    "jenis": "Freon R11",
+    "merek": "Semua merek",
+    "atribut": "Rumus kimia",
+    "nilai": "CCl3F",
+    "sumber": "BITZER, R11 dan refrigeran alternatif",
+    "url": "https://bitzer.de/shared_media/html/a-540/en-GB/369851403369927947.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F002",
+    "jenis": "Freon R11",
+    "merek": "Semua merek",
+    "atribut": "Kelompok",
+    "nilai": "CFC",
+    "sumber": "BITZER, R11 dan refrigeran alternatif",
+    "url": "https://bitzer.de/shared_media/html/a-540/en-GB/369851403369927947.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F003",
+    "jenis": "Freon R11",
+    "merek": "Semua merek",
+    "atribut": "ODP",
+    "nilai": "1",
+    "sumber": "BITZER, R11 dan refrigeran alternatif",
+    "url": "https://bitzer.de/shared_media/html/a-540/en-GB/369851403369927947.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F004",
+    "jenis": "Freon R11",
+    "merek": "Semua merek",
+    "atribut": "GWP (AR4)",
+    "nilai": "4750",
+    "sumber": "BITZER, R11 dan refrigeran alternatif",
+    "url": "https://bitzer.de/shared_media/html/a-540/en-GB/369851403369927947.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F005",
+    "jenis": "Freon R11",
+    "merek": "Semua merek",
+    "atribut": "GWP (AR5)",
+    "nilai": "4660",
+    "sumber": "BITZER, R11 dan refrigeran alternatif",
+    "url": "https://bitzer.de/shared_media/html/a-540/en-GB/369851403369927947.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F006",
+    "jenis": "Freon R11",
+    "merek": "Semua merek",
+    "atribut": "Titik didih normal",
+    "nilai": "23.8 °C",
+    "sumber": "BITZER, R11 dan refrigeran alternatif",
+    "url": "https://bitzer.de/shared_media/html/a-540/en-GB/369851403369927947.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F007",
+    "jenis": "Freon R11",
+    "merek": "Semua merek",
+    "atribut": "Kelas keselamatan ASHRAE 34",
+    "nilai": "A1",
+    "sumber": "BITZER, R11 dan refrigeran alternatif",
+    "url": "https://bitzer.de/shared_media/html/a-540/en-GB/369851403369927947.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F008",
+    "jenis": "Freon R11",
+    "merek": "Semua merek",
+    "atribut": "Nomor CAS",
+    "nilai": "75-69-4",
+    "sumber": "NIST Chemistry WebBook, trichlorofluoromethane",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75694",
+    "tingkat": "A"
+  },
+  {
+    "id": "F009",
+    "jenis": "Freon R11",
+    "merek": "Arcton",
+    "atribut": "Nama dagang produk",
+    "nilai": "Arcton 11",
+    "sumber": "NIST Chemistry WebBook, trichlorofluoromethane",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75694",
+    "tingkat": "A"
+  },
+  {
+    "id": "F010",
+    "jenis": "Freon R11",
+    "merek": "Daiflon",
+    "atribut": "Nama dagang produk",
+    "nilai": "Daiflon 11",
+    "sumber": "NIST Chemistry WebBook, trichlorofluoromethane",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75694",
+    "tingkat": "A"
+  },
+  {
+    "id": "F011",
+    "jenis": "Freon R11",
+    "merek": "Dymel",
+    "atribut": "Nama dagang produk",
+    "nilai": "Dymel 11",
+    "sumber": "NIST Chemistry WebBook, trichlorofluoromethane",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75694",
+    "tingkat": "A"
+  },
+  {
+    "id": "F012",
+    "jenis": "Freon R11",
+    "merek": "Freon (Chemours)",
+    "atribut": "Nama dagang produk",
+    "nilai": "Freon 11",
+    "sumber": "NIST Chemistry WebBook, trichlorofluoromethane",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75694",
+    "tingkat": "A"
+  },
+  {
+    "id": "F013",
+    "jenis": "Freon R11",
+    "merek": "Frigen",
+    "atribut": "Nama dagang produk",
+    "nilai": "Frigen 11",
+    "sumber": "NIST Chemistry WebBook, trichlorofluoromethane",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75694",
+    "tingkat": "A"
+  },
+  {
+    "id": "F014",
+    "jenis": "Freon R11",
+    "merek": "Genetron (Honeywell)",
+    "atribut": "Nama dagang produk",
+    "nilai": "Genetron 11",
+    "sumber": "NIST Chemistry WebBook, trichlorofluoromethane",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75694",
+    "tingkat": "A"
+  },
+  {
+    "id": "F015",
+    "jenis": "Freon R11",
+    "merek": "Isotron",
+    "atribut": "Nama dagang produk",
+    "nilai": "Isotron 11",
+    "sumber": "NIST Chemistry WebBook, trichlorofluoromethane",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75694",
+    "tingkat": "A"
+  },
+  {
+    "id": "F016",
+    "jenis": "Freon R11",
+    "merek": "Kaltron",
+    "atribut": "Nama dagang produk",
+    "nilai": "Kaltron 11",
+    "sumber": "NIST Chemistry WebBook, trichlorofluoromethane",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75694",
+    "tingkat": "A"
+  },
+  {
+    "id": "F017",
+    "jenis": "Freon R134a",
+    "merek": "Semua merek",
+    "atribut": "Rumus kimia",
+    "nilai": "CF3CH2F",
+    "sumber": "BITZER, tabel refrigeran",
+    "url": "https://bitzer.de/shared_media/html/a-540/en-GB/369852939369928459.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F018",
+    "jenis": "Freon R134a",
+    "merek": "Semua merek",
+    "atribut": "ODP",
+    "nilai": "0",
+    "sumber": "BITZER, tabel refrigeran",
+    "url": "https://www.bitzer.de/shared_media/html/a-500-501/en-GB/701803147701835275.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F019",
+    "jenis": "Freon R134a",
+    "merek": "Semua merek",
+    "atribut": "GWP (AR4)",
+    "nilai": "1430",
+    "sumber": "BITZER, tabel refrigeran",
+    "url": "https://www.bitzer.de/shared_media/html/a-500-501/en-GB/701803147701835275.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F020",
+    "jenis": "Freon R134a",
+    "merek": "Semua merek",
+    "atribut": "GWP (AR5)",
+    "nilai": "1300",
+    "sumber": "BITZER, tabel refrigeran",
+    "url": "https://www.bitzer.de/shared_media/html/a-500-501/en-GB/701803147701835275.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F021",
+    "jenis": "Freon R134a",
+    "merek": "Semua merek",
+    "atribut": "GWP (AR6)",
+    "nilai": "1530",
+    "sumber": "BITZER, tabel refrigeran",
+    "url": "https://www.bitzer.de/shared_media/html/a-500-501/en-GB/701803147701835275.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F022",
+    "jenis": "Freon R134a",
+    "merek": "Semua merek",
+    "atribut": "Titik didih normal",
+    "nilai": "-26.1 °C",
+    "sumber": "BITZER, tabel refrigeran",
+    "url": "https://bitzer.de/shared_media/html/a-540/en-GB/369852939369928459.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F023",
+    "jenis": "Freon R134a",
+    "merek": "Semua merek",
+    "atribut": "Kelas keselamatan ASHRAE 34",
+    "nilai": "A1",
+    "sumber": "BITZER, kelompok keselamatan refrigeran",
+    "url": "https://www.bitzer.de/shared_media/html/FAQs/en-GB/798738571798719115.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F024",
+    "jenis": "Freon R134a",
+    "merek": "Semua merek",
+    "atribut": "Nomor CAS",
+    "nilai": "811-97-2",
+    "sumber": "Iowa DNR, daftar nama dagang refrigeran",
+    "url": "https://www.iowadnr.gov/media/2354/download",
+    "tingkat": "A"
+  },
+  {
+    "id": "F025",
+    "jenis": "Freon R134a",
+    "merek": "A-Gas",
+    "atribut": "Ukuran kemasan",
+    "nilai": "0.675; 0.9; 12; 13.6; 60 kg",
+    "sumber": "A-Gas Afrika Selatan, R134a",
+    "url": "https://www.agas.com/za/products-and-services/refrigerants/r134a/",
+    "tingkat": "A"
+  },
+  {
+    "id": "F026",
+    "jenis": "Freon R134a",
+    "merek": "A-Gas",
+    "atribut": "Kelas keselamatan ASHRAE 34",
+    "nilai": "A1",
+    "sumber": "A-Gas Afrika Selatan, R134a",
+    "url": "https://www.agas.com/za/products-and-services/refrigerants/r134a/",
+    "tingkat": "A"
+  },
+  {
+    "id": "F027",
+    "jenis": "Freon R134a",
+    "merek": "A-Gas",
+    "atribut": "Aplikasi yang dicantumkan",
+    "nilai": "AC otomotif; pengganti R12 dan R22 pada refrigerasi suhu menengah dan tinggi",
+    "sumber": "A-Gas Afrika Selatan, R134a",
+    "url": "https://www.agas.com/za/products-and-services/refrigerants/r134a/",
+    "tingkat": "A"
+  },
+  {
+    "id": "F028",
+    "jenis": "Freon R134a",
+    "merek": "Dymel",
+    "atribut": "Nama dagang produk",
+    "nilai": "Dymel 134a",
+    "sumber": "Iowa DNR, daftar nama dagang refrigeran",
+    "url": "https://www.iowadnr.gov/media/2354/download",
+    "tingkat": "A"
+  },
+  {
+    "id": "F029",
+    "jenis": "Freon R134a",
+    "merek": "Ecolo Ace",
+    "atribut": "Nama dagang produk",
+    "nilai": "Ecolo Ace 134a",
+    "sumber": "Iowa DNR, daftar nama dagang refrigeran",
+    "url": "https://www.iowadnr.gov/media/2354/download",
+    "tingkat": "A"
+  },
+  {
+    "id": "F030",
+    "jenis": "Freon R134a",
+    "merek": "Floron",
+    "atribut": "Nama dagang produk",
+    "nilai": "Floron 134a",
+    "sumber": "Iowa DNR, daftar nama dagang refrigeran",
+    "url": "https://www.iowadnr.gov/media/2354/download",
+    "tingkat": "A"
+  },
+  {
+    "id": "F031",
+    "jenis": "Freon R134a",
+    "merek": "Forane (Arkema)",
+    "atribut": "Nama dagang produk",
+    "nilai": "Forane 134a",
+    "sumber": "Iowa DNR, daftar nama dagang refrigeran",
+    "url": "https://www.iowadnr.gov/media/2354/download",
+    "tingkat": "A"
+  },
+  {
+    "id": "F032",
+    "jenis": "Freon R134a",
+    "merek": "Freon (Chemours)",
+    "atribut": "Nama dagang produk",
+    "nilai": "Freon 134a",
+    "sumber": "Iowa DNR, daftar nama dagang refrigeran",
+    "url": "https://www.iowadnr.gov/media/2354/download",
+    "tingkat": "A"
+  },
+  {
+    "id": "F033",
+    "jenis": "Freon R134a",
+    "merek": "Genetron (Honeywell)",
+    "atribut": "Nama dagang produk",
+    "nilai": "Genetron 134a",
+    "sumber": "Iowa DNR, daftar nama dagang refrigeran",
+    "url": "https://www.iowadnr.gov/media/2354/download",
+    "tingkat": "A"
+  },
+  {
+    "id": "F034",
+    "jenis": "Freon R134a",
+    "merek": "Genetron (Honeywell)",
+    "atribut": "Kelas keselamatan ASHRAE 34",
+    "nilai": "A1",
+    "sumber": "Honeywell, Genetron product guide (salinan di rsd.net)",
+    "url": "https://www.rsd.net/fx/pdf/suite/honeywell_genetron/Genetron_All_Products_Spec_Sheet.pdf",
+    "tingkat": "A"
+  },
+  {
+    "id": "F035",
+    "jenis": "Freon R134a",
+    "merek": "Genetron (Honeywell)",
+    "atribut": "GWP (AR4)",
+    "nilai": "1430",
+    "sumber": "Honeywell, Genetron product guide (salinan di rsd.net)",
+    "url": "https://www.rsd.net/fx/pdf/suite/honeywell_genetron/Genetron_All_Products_Spec_Sheet.pdf",
+    "tingkat": "A"
+  },
+  {
+    "id": "F036",
+    "jenis": "Freon R134a",
+    "merek": "Klea (Koura)",
+    "atribut": "Nama dagang produk",
+    "nilai": "Klea 134a",
+    "sumber": "Iowa DNR, daftar nama dagang refrigeran",
+    "url": "https://www.iowadnr.gov/media/2354/download",
+    "tingkat": "A"
+  },
+  {
+    "id": "F037",
+    "jenis": "Freon R134a",
+    "merek": "Solkane",
+    "atribut": "Nama dagang produk",
+    "nilai": "Solkane 134a",
+    "sumber": "Iowa DNR, daftar nama dagang refrigeran",
+    "url": "https://www.iowadnr.gov/media/2354/download",
+    "tingkat": "A"
+  },
+  {
+    "id": "F038",
+    "jenis": "Freon R22",
+    "merek": "Semua merek",
+    "atribut": "Rumus kimia",
+    "nilai": "CHClF2",
+    "sumber": "BITZER, tabel refrigeran",
+    "url": "https://bitzer.de/shared_media/html/a-540/en-GB/369852939369928459.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F039",
+    "jenis": "Freon R22",
+    "merek": "Semua merek",
+    "atribut": "ODP",
+    "nilai": "0.055",
+    "sumber": "BITZER, tabel refrigeran",
+    "url": "https://www.bitzer.de/shared_media/html/a-500-501/en-GB/701803147701835275.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F040",
+    "jenis": "Freon R22",
+    "merek": "Semua merek",
+    "atribut": "GWP (AR4)",
+    "nilai": "1810",
+    "sumber": "BITZER, tabel refrigeran",
+    "url": "https://www.bitzer.de/shared_media/html/a-500-501/en-GB/701803147701835275.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F041",
+    "jenis": "Freon R22",
+    "merek": "Semua merek",
+    "atribut": "GWP (AR5)",
+    "nilai": "1760",
+    "sumber": "BITZER, tabel refrigeran",
+    "url": "https://www.bitzer.de/shared_media/html/a-500-501/en-GB/701803147701835275.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F042",
+    "jenis": "Freon R22",
+    "merek": "Semua merek",
+    "atribut": "GWP (AR6)",
+    "nilai": "1960",
+    "sumber": "BITZER, tabel refrigeran",
+    "url": "https://www.bitzer.de/shared_media/html/a-500-501/en-GB/701803147701835275.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F043",
+    "jenis": "Freon R22",
+    "merek": "Semua merek",
+    "atribut": "Titik didih normal",
+    "nilai": "-40.7 °C",
+    "sumber": "BITZER, tabel refrigeran",
+    "url": "https://bitzer.de/shared_media/html/a-540/en-GB/369852939369928459.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F044",
+    "jenis": "Freon R22",
+    "merek": "Semua merek",
+    "atribut": "Kelas keselamatan ASHRAE 34",
+    "nilai": "A1",
+    "sumber": "BITZER, kelompok keselamatan refrigeran",
+    "url": "https://www.bitzer.de/shared_media/html/FAQs/en-GB/798738571798719115.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F045",
+    "jenis": "Freon R22",
+    "merek": "Semua merek",
+    "atribut": "Status",
+    "nilai": "Zat perusak ozon (HCFC) yang dihentikan bertahap. Menurut A-Gas masih tersedia di Afrika Selatan sampai 2030.",
+    "sumber": "A-Gas Afrika Selatan, R22",
+    "url": "https://www.agas.com/za/products-and-services/refrigerants/r22/",
+    "tingkat": "A"
+  },
+  {
+    "id": "F046",
+    "jenis": "Freon R22",
+    "merek": "Semua merek",
+    "atribut": "Nomor CAS",
+    "nilai": "75-45-6",
+    "sumber": "NIST Chemistry WebBook, chlorodifluoromethane",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75456",
+    "tingkat": "A"
+  },
+  {
+    "id": "F047",
+    "jenis": "Freon R22",
+    "merek": "A-Gas",
+    "atribut": "Ukuran kemasan",
+    "nilai": "12; 13.6; 58; 60; 65 kg",
+    "sumber": "A-Gas Afrika Selatan, R22",
+    "url": "https://www.agas.com/za/products-and-services/refrigerants/r22/",
+    "tingkat": "A"
+  },
+  {
+    "id": "F048",
+    "jenis": "Freon R22",
+    "merek": "Arcton",
+    "atribut": "Nama dagang produk",
+    "nilai": "Arcton 22",
+    "sumber": "NIST Chemistry WebBook, chlorodifluoromethane",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75456",
+    "tingkat": "A"
+  },
+  {
+    "id": "F049",
+    "jenis": "Freon R22",
+    "merek": "Daiflon",
+    "atribut": "Nama dagang produk",
+    "nilai": "Daiflon 22",
+    "sumber": "NIST Chemistry WebBook, chlorodifluoromethane",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75456",
+    "tingkat": "A"
+  },
+  {
+    "id": "F050",
+    "jenis": "Freon R22",
+    "merek": "Dymel",
+    "atribut": "Nama dagang produk",
+    "nilai": "Dymel 22",
+    "sumber": "NIST Chemistry WebBook, chlorodifluoromethane",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75456",
+    "tingkat": "A"
+  },
+  {
+    "id": "F051",
+    "jenis": "Freon R22",
+    "merek": "Forane (Arkema)",
+    "atribut": "Nama dagang produk",
+    "nilai": "Forane 22",
+    "sumber": "NIST Chemistry WebBook, chlorodifluoromethane",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75456",
+    "tingkat": "A"
+  },
+  {
+    "id": "F052",
+    "jenis": "Freon R22",
+    "merek": "Freon (Chemours)",
+    "atribut": "Nama dagang produk",
+    "nilai": "Freon 22",
+    "sumber": "NIST Chemistry WebBook, chlorodifluoromethane",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75456",
+    "tingkat": "A"
+  },
+  {
+    "id": "F053",
+    "jenis": "Freon R22",
+    "merek": "Frigen",
+    "atribut": "Nama dagang produk",
+    "nilai": "Frigen 22",
+    "sumber": "NIST Chemistry WebBook, chlorodifluoromethane",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75456",
+    "tingkat": "A"
+  },
+  {
+    "id": "F054",
+    "jenis": "Freon R22",
+    "merek": "Genetron (Honeywell)",
+    "atribut": "Nama dagang produk",
+    "nilai": "Genetron 22",
+    "sumber": "NIST Chemistry WebBook, chlorodifluoromethane",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75456",
+    "tingkat": "A"
+  },
+  {
+    "id": "F055",
+    "jenis": "Freon R22",
+    "merek": "Genetron (Honeywell)",
+    "atribut": "Kelas keselamatan ASHRAE 34",
+    "nilai": "A1",
+    "sumber": "Honeywell, Genetron product guide (salinan di rsd.net)",
+    "url": "https://www.rsd.net/fx/pdf/suite/honeywell_genetron/Genetron_All_Products_Spec_Sheet.pdf",
+    "tingkat": "A"
+  },
+  {
+    "id": "F056",
+    "jenis": "Freon R22",
+    "merek": "Genetron (Honeywell)",
+    "atribut": "GWP (AR4)",
+    "nilai": "1810",
+    "sumber": "Honeywell, Genetron product guide (salinan di rsd.net)",
+    "url": "https://www.rsd.net/fx/pdf/suite/honeywell_genetron/Genetron_All_Products_Spec_Sheet.pdf",
+    "tingkat": "A"
+  },
+  {
+    "id": "F057",
+    "jenis": "Freon R22",
+    "merek": "Isceon",
+    "atribut": "Nama dagang produk",
+    "nilai": "Isceon 22",
+    "sumber": "NIST Chemistry WebBook, chlorodifluoromethane",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75456",
+    "tingkat": "A"
+  },
+  {
+    "id": "F058",
+    "jenis": "Freon R32",
+    "merek": "Semua merek",
+    "atribut": "Nama kimia",
+    "nilai": "Difluoromethane (CH2F2)",
+    "sumber": "A-Gas Kanada, R32",
+    "url": "https://www.agas.com/ca/products-services/refrigerant-products/r32/",
+    "tingkat": "A"
+  },
+  {
+    "id": "F059",
+    "jenis": "Freon R32",
+    "merek": "Semua merek",
+    "atribut": "Nomor CAS",
+    "nilai": "75-10-5",
+    "sumber": "A-Gas, lembar data keselamatan R32",
+    "url": "https://www.agas.com/media/fzymrbal/r32-en-sds-2026.pdf",
+    "tingkat": "A"
+  },
+  {
+    "id": "F060",
+    "jenis": "Freon R32",
+    "merek": "Semua merek",
+    "atribut": "ODP",
+    "nilai": "0",
+    "sumber": "A-Gas Kanada, R32",
+    "url": "https://www.agas.com/ca/products-services/refrigerant-products/r32/",
+    "tingkat": "A"
+  },
+  {
+    "id": "F061",
+    "jenis": "Freon R32",
+    "merek": "Semua merek",
+    "atribut": "GWP (AR4)",
+    "nilai": "675",
+    "sumber": "A-Gas Kanada, R32",
+    "url": "https://www.agas.com/ca/products-services/refrigerant-products/r32/",
+    "tingkat": "A"
+  },
+  {
+    "id": "F062",
+    "jenis": "Freon R32",
+    "merek": "Semua merek",
+    "atribut": "GWP (AR5)",
+    "nilai": "677",
+    "sumber": "Daikin, informasi produk R32",
+    "url": "https://www.Daikinchem.de/sites/default/files/pdf/Refrigerants/Daikin_R32_Product_Information_EN.pdf",
+    "tingkat": "A"
+  },
+  {
+    "id": "F063",
+    "jenis": "Freon R32",
+    "merek": "Semua merek",
+    "atribut": "Titik didih normal",
+    "nilai": "-51.7 °C",
+    "sumber": "BITZER, tabel refrigeran",
+    "url": "https://bitzer.de/shared_media/html/a-540/en-GB/369887755369931531.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F064",
+    "jenis": "Freon R32",
+    "merek": "Semua merek",
+    "atribut": "Kelas keselamatan ASHRAE 34",
+    "nilai": "A2L (agak mudah terbakar)",
+    "sumber": "A-Gas Kanada, R32",
+    "url": "https://www.agas.com/ca/products-services/refrigerant-products/r32/",
+    "tingkat": "A"
+  },
+  {
+    "id": "F065",
+    "jenis": "Freon R32",
+    "merek": "A-Gas",
+    "atribut": "Ukuran kemasan (pasar Inggris)",
+    "nilai": "5; 10; 20 kg",
+    "sumber": "A-Gas Inggris, R32",
+    "url": "https://www.agas.com/uk/products-and-services/refrigerants/r32",
+    "tingkat": "A"
+  },
+  {
+    "id": "F066",
+    "jenis": "Freon R32",
+    "merek": "A-Gas",
+    "atribut": "Ukuran kemasan (pasar Australia)",
+    "nilai": "9 kg",
+    "sumber": "A-Gas Australia, R32",
+    "url": "https://www.agas.com/au/products-and-services/refrigerants/r32/",
+    "tingkat": "A"
+  },
+  {
+    "id": "F067",
+    "jenis": "Freon R32",
+    "merek": "A-Gas",
+    "atribut": "Kelas keselamatan ASHRAE 34",
+    "nilai": "A2L (agak mudah terbakar)",
+    "sumber": "A-Gas Kanada, R32",
+    "url": "https://www.agas.com/ca/products-services/refrigerant-products/r32/",
+    "tingkat": "A"
+  },
+  {
+    "id": "F068",
+    "jenis": "Freon R32",
+    "merek": "Daikin",
+    "atribut": "GWP (AR4/AR5)",
+    "nilai": "675 / 677",
+    "sumber": "Daikin, informasi produk R32",
+    "url": "https://www.Daikinchem.de/sites/default/files/pdf/Refrigerants/Daikin_R32_Product_Information_EN.pdf",
+    "tingkat": "A"
+  },
+  {
+    "id": "F069",
+    "jenis": "Freon R32",
+    "merek": "Daikin",
+    "atribut": "Titik didih normal",
+    "nilai": "-51.6 °C",
+    "sumber": "Daikin, informasi produk R32",
+    "url": "https://www.Daikinchem.de/sites/default/files/pdf/Refrigerants/Daikin_R32_Product_Information_EN.pdf",
+    "tingkat": "A"
+  },
+  {
+    "id": "F070",
+    "jenis": "Freon R32",
+    "merek": "Forane (Arkema)",
+    "atribut": "Nama dagang produk",
+    "nilai": "Forane 32",
+    "sumber": "Iowa DNR, daftar nama dagang refrigeran",
+    "url": "https://www.iowadnr.gov/media/2354/download",
+    "tingkat": "A"
+  },
+  {
+    "id": "F071",
+    "jenis": "Freon R32",
+    "merek": "Freon (Chemours)",
+    "atribut": "Nama dagang produk",
+    "nilai": "Freon 32",
+    "sumber": "Iowa DNR, daftar nama dagang refrigeran",
+    "url": "https://www.iowadnr.gov/media/2354/download",
+    "tingkat": "A"
+  },
+  {
+    "id": "F072",
+    "jenis": "Freon R32",
+    "merek": "Klea (Koura)",
+    "atribut": "Nama dagang produk",
+    "nilai": "Klea 32",
+    "sumber": "Iowa DNR, daftar nama dagang refrigeran",
+    "url": "https://www.iowadnr.gov/media/2354/download",
+    "tingkat": "A"
+  },
+  {
+    "id": "F073",
+    "jenis": "Freon R32",
+    "merek": "Meforex",
+    "atribut": "Nama dagang produk",
+    "nilai": "Meforex 32",
+    "sumber": "Iowa DNR, daftar nama dagang refrigeran",
+    "url": "https://www.iowadnr.gov/media/2354/download",
+    "tingkat": "A"
+  },
+  {
+    "id": "F074",
+    "jenis": "Freon R404a",
+    "merek": "Semua merek",
+    "atribut": "Komposisi",
+    "nilai": "R125 44%; R143a 52%; R134a 4% % massa",
+    "sumber": "NOAA CAMEO Chemicals",
+    "url": "https://cameochemicals.noaa.gov/chemical/26023",
+    "tingkat": "A"
+  },
+  {
+    "id": "F075",
+    "jenis": "Freon R404a",
+    "merek": "Semua merek",
+    "atribut": "ODP",
+    "nilai": "0",
+    "sumber": "BITZER, tabel refrigeran R404A",
+    "url": "https://bitzer.de/shared_media/html/a-540/en-GB/369886219369931019.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F076",
+    "jenis": "Freon R404a",
+    "merek": "Semua merek",
+    "atribut": "GWP (AR4)",
+    "nilai": "3922",
+    "sumber": "BITZER, tabel refrigeran R404A",
+    "url": "https://bitzer.de/shared_media/html/a-540/en-GB/369886219369931019.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F077",
+    "jenis": "Freon R404a",
+    "merek": "Semua merek",
+    "atribut": "Titik didih normal",
+    "nilai": "-46.2 °C",
+    "sumber": "BITZER, tabel refrigeran R404A",
+    "url": "https://bitzer.de/shared_media/html/a-540/en-GB/369886219369931019.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F078",
+    "jenis": "Freon R404a",
+    "merek": "Semua merek",
+    "atribut": "Kelas keselamatan ASHRAE 34",
+    "nilai": "A1",
+    "sumber": "Arkema, Forane 404A",
+    "url": "https://www.Arkema.com/files/live/sites/fluorogases_forane/files/downloads/literature/forane-404a.pdf",
+    "tingkat": "A"
+  },
+  {
+    "id": "F079",
+    "jenis": "Freon R404a",
+    "merek": "Semua merek",
+    "atribut": "Pelumas yang digunakan",
+    "nilai": "POE",
+    "sumber": "Arkema, Forane 404A",
+    "url": "https://www.Arkema.com/files/live/sites/fluorogases_forane/files/downloads/literature/forane-404a.pdf",
+    "tingkat": "A"
+  },
+  {
+    "id": "F080",
+    "jenis": "Freon R404a",
+    "merek": "A-Gas",
+    "atribut": "Ukuran kemasan (pasar Afrika Selatan)",
+    "nilai": "10; 10.9; 50; 270 kg",
+    "sumber": "A-Gas Afrika Selatan, R404A",
+    "url": "https://www.agas.com/za/products-and-services/refrigerants/r404a",
+    "tingkat": "A"
+  },
+  {
+    "id": "F081",
+    "jenis": "Freon R404a",
+    "merek": "A-Gas",
+    "atribut": "Ukuran kemasan (pasar Kanada)",
+    "nilai": "10.9; 45.4; 500 kg",
+    "sumber": "A-Gas Kanada, R404A",
+    "url": "https://www.agas.com/ca/products-services/refrigerant-products/r404a/",
+    "tingkat": "A"
+  },
+  {
+    "id": "F082",
+    "jenis": "Freon R404a",
+    "merek": "Forane (Arkema)",
+    "atribut": "Ukuran kemasan",
+    "nilai": "10.9 (silinder sekali pakai) kg",
+    "sumber": "Arkema, Forane 404A",
+    "url": "https://www.Arkema.com/files/live/sites/fluorogases_forane/files/downloads/literature/forane-404a.pdf",
+    "tingkat": "A"
+  },
+  {
+    "id": "F083",
+    "jenis": "Freon R404a",
+    "merek": "Forane (Arkema)",
+    "atribut": "Kelas keselamatan ASHRAE 34",
+    "nilai": "A1",
+    "sumber": "Arkema, Forane 404A",
+    "url": "https://www.Arkema.com/files/live/sites/fluorogases_forane/files/downloads/literature/forane-404a.pdf",
+    "tingkat": "A"
+  },
+  {
+    "id": "F084",
+    "jenis": "Freon R404a",
+    "merek": "Forane (Arkema)",
+    "atribut": "GWP (AR4)",
+    "nilai": "3922",
+    "sumber": "Arkema, Forane 404A",
+    "url": "https://www.Arkema.com/files/live/sites/fluorogases_forane/files/downloads/literature/forane-404a.pdf",
+    "tingkat": "A"
+  },
+  {
+    "id": "F085",
+    "jenis": "Freon R404a",
+    "merek": "Forane (Arkema)",
+    "atribut": "Pelumas yang digunakan",
+    "nilai": "POE",
+    "sumber": "Arkema, Forane 404A",
+    "url": "https://www.Arkema.com/files/live/sites/fluorogases_forane/files/downloads/literature/forane-404a.pdf",
+    "tingkat": "A"
+  },
+  {
+    "id": "F086",
+    "jenis": "Freon R404a",
+    "merek": "Forane (Arkema)",
+    "atribut": "Nama dagang produk",
+    "nilai": "Forane 404A",
+    "sumber": "US Federal Register, 9 Mei 2024",
+    "url": "https://govinfo.gov/content/pkg/FR-2024-05-09/pdf/2024-10067.pdf",
+    "tingkat": "A"
+  },
+  {
+    "id": "F087",
+    "jenis": "Freon R404a",
+    "merek": "Genetron (Honeywell)",
+    "atribut": "Nama dagang produk",
+    "nilai": "Genetron 404A",
+    "sumber": "US Federal Register, 9 Mei 2024",
+    "url": "https://govinfo.gov/content/pkg/FR-2024-05-09/pdf/2024-10067.pdf",
+    "tingkat": "A"
+  },
+  {
+    "id": "F088",
+    "jenis": "Freon R404a",
+    "merek": "Genetron (Honeywell)",
+    "atribut": "Kelas keselamatan ASHRAE 34",
+    "nilai": "A1",
+    "sumber": "Honeywell, Genetron product guide (salinan di rsd.net)",
+    "url": "https://www.rsd.net/fx/pdf/suite/honeywell_genetron/Genetron_All_Products_Spec_Sheet.pdf",
+    "tingkat": "A"
+  },
+  {
+    "id": "F089",
+    "jenis": "Freon R404a",
+    "merek": "Genetron (Honeywell)",
+    "atribut": "GWP (AR4)",
+    "nilai": "3922",
+    "sumber": "Honeywell, Genetron product guide (salinan di rsd.net)",
+    "url": "https://www.rsd.net/fx/pdf/suite/honeywell_genetron/Genetron_All_Products_Spec_Sheet.pdf",
+    "tingkat": "A"
+  },
+  {
+    "id": "F090",
+    "jenis": "Freon R404a",
+    "merek": "Genetron (Honeywell)",
+    "atribut": "Komposisi",
+    "nilai": "HFC-125; HFC-143a; HFC-134a",
+    "sumber": "Honeywell, Genetron product guide (salinan di rsd.net)",
+    "url": "https://www.rsd.net/fx/pdf/suite/honeywell_genetron/Genetron_All_Products_Spec_Sheet.pdf",
+    "tingkat": "A"
+  },
+  {
+    "id": "F091",
+    "jenis": "Freon R404a",
+    "merek": "Klea (Koura)",
+    "atribut": "Nama dagang produk",
+    "nilai": "Klea 404A",
+    "sumber": "US Federal Register, 9 Mei 2024",
+    "url": "https://govinfo.gov/content/pkg/FR-2024-05-09/pdf/2024-10067.pdf",
+    "tingkat": "A"
+  },
+  {
+    "id": "F092",
+    "jenis": "Freon R404a",
+    "merek": "Solkane",
+    "atribut": "Nama dagang produk",
+    "nilai": "Solkane 404A",
+    "sumber": "US Federal Register, 9 Mei 2024",
+    "url": "https://govinfo.gov/content/pkg/FR-2024-05-09/pdf/2024-10067.pdf",
+    "tingkat": "A"
+  },
+  {
+    "id": "F093",
+    "jenis": "Freon R404a",
+    "merek": "Suva",
+    "atribut": "Nama dagang produk",
+    "nilai": "Suva 404A",
+    "sumber": "US Federal Register, 9 Mei 2024",
+    "url": "https://govinfo.gov/content/pkg/FR-2024-05-09/pdf/2024-10067.pdf",
+    "tingkat": "A"
+  },
+  {
+    "id": "F094",
+    "jenis": "Kabel NYM",
+    "merek": "Semua merek",
+    "atribut": "Standar",
+    "nilai": "SNI 04-6629.4-2006 (kabel berinsulasi PVC berselubung untuk perkawatan magun)",
+    "sumber": "Permenperin No. 56 Tahun 2024",
+    "url": "https://peraturan.go.id/filespengundangan/permenperin-no-56-tahun-2024.pdf",
+    "tingkat": "A"
+  },
+  {
+    "id": "F095",
+    "jenis": "Kabel NYM",
+    "merek": "Semua merek",
+    "atribut": "Tegangan pengenal",
+    "nilai": "300/500 V",
+    "sumber": "PT KMI Wire and Cable, datasheet NYM",
+    "url": "https://www.scribd.com/document/369568666/NYM-SNI-IEC",
+    "tingkat": "B"
+  },
+  {
+    "id": "F096",
+    "jenis": "Kabel NYM",
+    "merek": "Semua merek",
+    "atribut": "Konstruksi",
+    "nilai": "Penghantar tembaga, isolasi PVC, selubung PVC (Cu/PVC/PVC)",
+    "sumber": "PT KMI Wire and Cable, datasheet NYM",
+    "url": "https://www.scribd.com/document/369568666/NYM-SNI-IEC",
+    "tingkat": "B"
+  },
+  {
+    "id": "F097",
+    "jenis": "Kabel NYM",
+    "merek": "Semua merek",
+    "atribut": "Jumlah inti",
+    "nilai": "2 sampai 5 inti",
+    "sumber": "PT KMI Wire and Cable, datasheet NYM",
+    "url": "https://www.scribd.com/document/617375201/NYM-KMI",
+    "tingkat": "B"
+  },
+  {
+    "id": "F098",
+    "jenis": "Kabel NYM",
+    "merek": "Semua merek",
+    "atribut": "Acuan spesifikasi lain",
+    "nilai": "SPLN 42-2:1992; IEC 227",
+    "sumber": "Kabelindo, katalog kabel tegangan rendah",
+    "url": "https://www.scribd.com/document/358972328/Power-LV",
+    "tingkat": "B"
+  },
+  {
+    "id": "F099",
+    "jenis": "Kabel NYM",
+    "merek": "Jembo",
+    "atribut": "Tegangan pengenal dan konstruksi",
+    "nilai": "300/500 V; Cu/PVC/PVC",
+    "sumber": "Skripsi UGM yang memuat spesifikasi kabel JEMBO NYM",
+    "url": "https://etd.repository.ugm.ac.id/home/detail_pencarian_downloadfiles/551038",
+    "tingkat": "B"
+  },
+  {
+    "id": "F100",
+    "jenis": "Kabel NYM",
+    "merek": "KMI Wire and Cable",
+    "atribut": "Standar",
+    "nilai": "SNI 04-6629.4:2006",
+    "sumber": "PT KMI Wire and Cable, datasheet NYM",
+    "url": "https://www.scribd.com/document/369568666/NYM-SNI-IEC",
+    "tingkat": "B"
+  },
+  {
+    "id": "F101",
+    "jenis": "Kabel NYM",
+    "merek": "KMI Wire and Cable",
+    "atribut": "Tegangan pengenal",
+    "nilai": "300/500 V",
+    "sumber": "PT KMI Wire and Cable, datasheet NYM",
+    "url": "https://www.scribd.com/document/369568666/NYM-SNI-IEC",
+    "tingkat": "B"
+  },
+  {
+    "id": "F102",
+    "jenis": "Kabel NYM",
+    "merek": "KMI Wire and Cable",
+    "atribut": "Rentang ukuran",
+    "nilai": "2 sampai 5 inti, 1.5 sampai 35 mm2",
+    "sumber": "PT KMI Wire and Cable, datasheet NYM",
+    "url": "https://www.scribd.com/document/369568666/NYM-SNI-IEC",
+    "tingkat": "B"
+  },
+  {
+    "id": "F103",
+    "jenis": "Kabel NYM",
+    "merek": "Kabelindo",
+    "atribut": "Standar dan acuan",
+    "nilai": "SNI 04-6629.4-2006; SPLN 42-2:1992; IEC 227",
+    "sumber": "Kabelindo, katalog kabel tegangan rendah",
+    "url": "https://www.scribd.com/document/358972328/Power-LV",
+    "tingkat": "B"
+  },
+  {
+    "id": "F104",
+    "jenis": "Kabel NYM",
+    "merek": "Kabelindo",
+    "atribut": "Tegangan pengenal",
+    "nilai": "300/500 V",
+    "sumber": "Kabelindo, katalog kabel tegangan rendah",
+    "url": "https://www.scribd.com/document/358972328/Power-LV",
+    "tingkat": "B"
+  },
+  {
+    "id": "F105",
+    "jenis": "Kabel NYM",
+    "merek": "Wilson Cables",
+    "atribut": "Tegangan pengenal",
+    "nilai": "300/500 V",
+    "sumber": "Wilson Cables, kategori kabel gedung",
+    "url": "https://wilsoncables.com/en/category/building-cables",
+    "tingkat": "A"
+  },
+  {
+    "id": "F106",
+    "jenis": "Kabel NYM",
+    "merek": "Wilson Cables",
+    "atribut": "Rentang ukuran",
+    "nilai": "2 x 1.5 sampai 4 x 10 mm2",
+    "sumber": "Wilson Cables, kategori kabel gedung",
+    "url": "https://wilsoncables.com/en/category/building-cables",
+    "tingkat": "A"
+  },
+  {
+    "id": "F107",
+    "jenis": "Kabel NYM",
+    "merek": "Wilson Cables",
+    "atribut": "Konstruksi",
+    "nilai": "Penghantar tembaga, isolasi PVC, multi-inti",
+    "sumber": "Wilson Cables, kategori kabel gedung",
+    "url": "https://wilsoncables.com/en/category/building-cables",
+    "tingkat": "A"
+  },
+  {
+    "id": "F108",
+    "jenis": "Pipa AC tembaga",
+    "merek": "Semua merek",
+    "atribut": "Standar acuan",
+    "nilai": "ASTM B280: tabung tembaga tanpa sambungan untuk AC dan refrigerasi (layanan lapangan)",
+    "sumber": "Sertifikat Kembla (ASTM B280-13)",
+    "url": "https://www.scribd.com/document/465088599/Kembla-Certificate",
+    "tingkat": "B"
+  },
+  {
+    "id": "F109",
+    "jenis": "Pipa AC tembaga",
+    "merek": "Semua merek",
+    "atribut": "Ukuran 1/4 inci: diameter luar",
+    "nilai": "0.250 inci",
+    "sumber": "Engineering ToolBox, ASTM B280",
+    "url": "https://engineeringtoolbox.com/copper-tube-astm-280-d_1084.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F110",
+    "jenis": "Pipa AC tembaga",
+    "merek": "Semua merek",
+    "atribut": "Ukuran 1/4 inci (temper lunak): tebal dinding",
+    "nilai": "0.030 inci",
+    "sumber": "Engineering ToolBox, ASTM B280",
+    "url": "https://engineeringtoolbox.com/copper-tube-astm-280-d_1084.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F111",
+    "jenis": "Pipa AC tembaga",
+    "merek": "Semua merek",
+    "atribut": "Ukuran 3/8 inci: diameter luar",
+    "nilai": "0.375 inci",
+    "sumber": "Engineering ToolBox, ASTM B280",
+    "url": "https://engineeringtoolbox.com/copper-tube-astm-280-d_1084.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F112",
+    "jenis": "Pipa AC tembaga",
+    "merek": "Semua merek",
+    "atribut": "Ukuran 3/8 inci (temper lunak): tebal dinding",
+    "nilai": "0.032 inci",
+    "sumber": "Engineering ToolBox, ASTM B280",
+    "url": "https://engineeringtoolbox.com/copper-tube-astm-280-d_1084.html",
+    "tingkat": "A"
+  },
+  {
+    "id": "F113",
+    "jenis": "Pipa AC tembaga",
+    "merek": "Cambridge-Lee (Mueller Industries)",
+    "atribut": "Standar dan bahan",
+    "nilai": "ASTM B-280/B-743; C12200; temper lunak",
+    "sumber": "Cambridge-Lee (Mueller Industries), listing produk distributor",
+    "url": "https://gtsanders.com/Product/CPREFC",
+    "tingkat": "A"
+  },
+  {
+    "id": "F114",
+    "jenis": "Pipa AC tembaga",
+    "merek": "Cambridge-Lee (Mueller Industries)",
+    "atribut": "Ukuran 3/8 inci (gulungan 50 ft): tebal dinding",
+    "nilai": "0.032 inci",
+    "sumber": "Cambridge-Lee (Mueller Industries), listing produk distributor",
+    "url": "https://gtsanders.com/Product/CPREFC",
+    "tingkat": "A"
+  },
+  {
+    "id": "F115",
+    "jenis": "Pipa AC tembaga",
+    "merek": "Cambridge-Lee (Mueller Industries)",
+    "atribut": "Ukuran 3/8 inci: tekanan kerja",
+    "nilai": "700 psi",
+    "sumber": "Cambridge-Lee (Mueller Industries), listing produk distributor",
+    "url": "https://gtsanders.com/Product/CPREFC",
+    "tingkat": "A"
+  },
+  {
+    "id": "F116",
+    "jenis": "Pipa AC tembaga",
+    "merek": "Kembla",
+    "atribut": "Standar yang tersedia",
+    "nilai": "AS/NZS 1571; BS EN 12735-1; ASTM B280",
+    "sumber": "Kembla Selandia Baru, tabung refrigerasi tembaga",
+    "url": "https://kembla.co.nz/?p=1821",
+    "tingkat": "A"
+  },
+  {
+    "id": "F117",
+    "jenis": "Pipa AC tembaga",
+    "merek": "Kembla",
+    "atribut": "Ukuran 1/4 inci (gulungan): diameter luar",
+    "nilai": "6.35 mm",
+    "sumber": "Kembla Selandia Baru, tabung refrigerasi tembaga",
+    "url": "https://kembla.co.nz/?p=1821",
+    "tingkat": "A"
+  },
+  {
+    "id": "F118",
+    "jenis": "Pipa AC tembaga",
+    "merek": "Kembla",
+    "atribut": "Ukuran 1/4 inci (gulungan): tebal dinding",
+    "nilai": "0.81 mm",
+    "sumber": "Kembla Selandia Baru, tabung refrigerasi tembaga",
+    "url": "https://kembla.co.nz/?p=1821",
+    "tingkat": "A"
+  },
+  {
+    "id": "F119",
+    "jenis": "Pipa AC tembaga",
+    "merek": "Kembla",
+    "atribut": "Ukuran 1/4 inci (gulungan): panjang",
+    "nilai": "30 m",
+    "sumber": "Kembla Selandia Baru, tabung refrigerasi tembaga",
+    "url": "https://kembla.co.nz/?p=1821",
+    "tingkat": "A"
+  },
+  {
+    "id": "F120",
+    "jenis": "Pipa AC tembaga",
+    "merek": "Kembla",
+    "atribut": "Ukuran 1/4 inci: cocok untuk R410A dan R32",
+    "nilai": "Ya",
+    "sumber": "Kembla Selandia Baru, tabung refrigerasi tembaga",
+    "url": "https://kembla.co.nz/?p=1821",
+    "tingkat": "A"
+  },
+  {
+    "id": "F121",
+    "jenis": "Pipa AC tembaga",
+    "merek": "Kembla",
+    "atribut": "Ukuran 3/8 inci (batang ASTM B280): diameter luar x tebal x panjang",
+    "nilai": "9.52 x 0.76 x 5800 mm",
+    "sumber": "Sertifikat Kembla (ASTM B280-13)",
+    "url": "https://www.scribd.com/document/465088599/Kembla-Certificate",
+    "tingkat": "B"
+  },
+  {
+    "id": "F122",
+    "jenis": "Pipa AC tembaga",
+    "merek": "Mueller (Streamline)",
+    "atribut": "Standar",
+    "nilai": "ASTM B280 (tabung tembaga tanpa sambungan untuk AC dan refrigerasi)",
+    "sumber": "Mueller Industries, Streamline ACR (salinan distributor Sid Harvey)",
+    "url": "https://www.sidharvey.com/documents/STREAMLINEACR.pdf",
+    "tingkat": "A"
+  },
+  {
+    "id": "F123",
+    "jenis": "Pipa AC tembaga",
+    "merek": "Mueller (Streamline)",
+    "atribut": "Panjang gulungan lunak (soft coil)",
+    "nilai": "50 atau 100 ft",
+    "sumber": "Mueller Industries, Streamline ACR (salinan distributor Sid Harvey)",
+    "url": "https://www.sidharvey.com/documents/STREAMLINEACR.pdf",
+    "tingkat": "A"
+  },
+  {
+    "id": "F124",
+    "jenis": "Pipa AC tembaga",
+    "merek": "Mueller (Streamline)",
+    "atribut": "Tebal dinding standar",
+    "nilai": "0.025 atau 0.032 inci",
+    "sumber": "Mueller Industries, Streamline ACR (salinan distributor Sid Harvey)",
+    "url": "https://www.sidharvey.com/documents/STREAMLINEACR.pdf",
+    "tingkat": "A"
+  }
+]

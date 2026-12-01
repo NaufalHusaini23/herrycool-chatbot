@@ -1,202 +1,353 @@
 [
   {
-    "id": "KMP-001",
-    "nama": "Kompresor AC Rotary 1 PK CoolMax CM-100",
-    "merek": "CoolMax (merek fiktif)",
-    "kategori": "Kompresor AC",
-    "deskripsi": "Kompresor rotary untuk AC split 1 PK, cocok untuk penggantian unit pada ruangan kecil sampai sedang.",
-    "spesifikasi": {
-      "kapasitas": "1 PK (sekitar 9.000 BTU/h)",
-      "tipe": "Rotary",
-      "refrigeran": "R32",
-      "daya": "750 W",
-      "garansi": "6 bulan"
-    },
-    "kelebihan": [
-      "Ukuran ringkas dan mudah dipasang",
-      "Konsumsi daya relatif rendah",
-      "Harga lebih terjangkau"
-    ],
-    "keterbatasan": [
-      "Tidak cocok untuk ruangan besar",
-      "Garansi lebih singkat dibanding produk lain"
-    ],
-    "harga_rp": 1450000,
-    "stok": 5,
-    "sumber": "DATA DUMMY buatan tim. Ganti dengan data stok asli Herry Cool dan datasheet resmi.",
-    "cocok_untuk": [
-      "Kamar tidur atau ruang kerja berukuran kecil",
-      "Penggantian kompresor pada AC split 1 PK",
-      "Pembeli dengan anggaran terbatas"
-    ]
-  },
-  {
-    "id": "KMP-002",
-    "nama": "Kompresor AC Rotary 1,5 PK FrostTech FT-150",
-    "merek": "FrostTech (merek fiktif)",
-    "kategori": "Kompresor AC",
-    "deskripsi": "Kompresor rotary 1,5 PK untuk ruangan sedang, dengan garansi lebih panjang.",
-    "spesifikasi": {
-      "kapasitas": "1,5 PK (sekitar 12.000 BTU/h)",
-      "tipe": "Rotary",
-      "refrigeran": "R32",
-      "daya": "1.050 W",
-      "garansi": "12 bulan"
-    },
-    "kelebihan": [
-      "Kapasitas lebih besar",
-      "Garansi 12 bulan",
-      "Cocok untuk penggantian AC 1,5 PK"
-    ],
-    "keterbatasan": [
-      "Harga lebih tinggi",
-      "Konsumsi daya lebih besar"
-    ],
-    "harga_rp": 2100000,
-    "stok": 0,
-    "sumber": "DATA DUMMY buatan tim. Ganti dengan data stok asli Herry Cool dan datasheet resmi.",
-    "cocok_untuk": [
-      "Ruang keluarga atau ruang kerja berukuran sedang",
-      "Penggantian kompresor pada AC split 1,5 PK",
-      "Pembeli yang mementingkan garansi lebih panjang"
-    ]
-  },
-  {
-    "id": "FRN-001",
-    "nama": "Freon R32 Tabung 3 Kg PolarGas",
-    "merek": "PolarGas (merek fiktif)",
+    "id": "P010",
+    "nama": "Freon R11 Ecer",
+    "jenis": "Freon R11",
+    "merek": "Tanpa merek",
     "kategori": "Freon",
-    "deskripsi": "Refrigeran R32 untuk pengisian dan perbaikan AC split yang memakai refrigeran R32.",
-    "spesifikasi": {
-      "jenis": "R32",
-      "isi": "3 kg",
-      "kemasan": "Tabung",
-      "catatan": "Hanya untuk AC yang memang memakai R32"
-    },
-    "kelebihan": [
-      "Efisiensi pendinginan baik",
-      "Kemasan 3 kg praktis dibawa teknisi"
-    ],
-    "keterbatasan": [
-      "Tidak boleh dicampur dengan jenis refrigeran lain",
-      "Pengisian sebaiknya oleh teknisi"
-    ],
-    "harga_rp": 850000,
-    "stok": 12,
-    "sumber": "DATA DUMMY buatan tim. Ganti dengan data stok asli Herry Cool dan datasheet resmi."
+    "kemasan": "Ecer",
+    "satuan_harga": "per kg",
+    "harga_rp": 60000,
+    "stok": 9.0,
+    "status_stok": "Normal",
+    "ukuran": "Kemasan ecer; satuan per kg",
+    "pengganti": [],
+    "sumber": "POS Herry Cool (dibersihkan tim Data Science)"
   },
   {
-    "id": "PIP-001",
-    "nama": "Pipa AC Tembaga 1/4 + 3/8 Inch Gulungan 15 Meter",
-    "merek": "CuLine (merek fiktif)",
-    "kategori": "Pipa AC",
-    "deskripsi": "Sepasang pipa tembaga untuk instalasi AC split, sudah dilapisi insulasi.",
-    "spesifikasi": {
-      "diameter": "1/4 inch dan 3/8 inch",
-      "panjang": "15 meter",
-      "material": "Tembaga",
-      "insulasi": "Ada"
-    },
-    "kelebihan": [
-      "Sepasang sudah berinsulasi",
-      "Cocok untuk AC 0,5 sampai 1 PK"
+    "id": "P011",
+    "nama": "Freon R11 Can",
+    "jenis": "Freon R11",
+    "merek": "Tanpa merek",
+    "kategori": "Freon",
+    "kemasan": "Can",
+    "satuan_harga": "per can",
+    "harga_rp": 347000,
+    "stok": 0.0,
+    "status_stok": "Habis",
+    "ukuran": null,
+    "pengganti": [
+      "P010"
     ],
-    "keterbatasan": [
-      "Tidak cocok untuk AC berkapasitas besar"
-    ],
-    "harga_rp": 780000,
-    "stok": 8,
-    "sumber": "DATA DUMMY buatan tim. Ganti dengan data stok asli Herry Cool dan datasheet resmi."
+    "sumber": "POS Herry Cool (dibersihkan tim Data Science)"
   },
   {
-    "id": "KBL-001",
-    "nama": "Kabel Power NYYHY 3x1,5 mm Per Meter",
-    "merek": "VoltLink (merek fiktif)",
+    "id": "P012",
+    "nama": "Freon R134a Ecer",
+    "jenis": "Freon R134a",
+    "merek": "Tanpa merek",
+    "kategori": "Freon",
+    "kemasan": "Ecer",
+    "satuan_harga": "per kg",
+    "harga_rp": 190000,
+    "stok": 9.6,
+    "status_stok": "Normal",
+    "ukuran": "Kemasan ecer; satuan per kg",
+    "pengganti": [],
+    "sumber": "POS Herry Cool (dibersihkan tim Data Science)"
+  },
+  {
+    "id": "P013",
+    "nama": "Freon R134a Chemours Can",
+    "jenis": "Freon R134a",
+    "merek": "Chemours",
+    "kategori": "Freon",
+    "kemasan": "Can",
+    "satuan_harga": "per can",
+    "harga_rp": 2450000,
+    "stok": 0.0,
+    "status_stok": "Habis",
+    "ukuran": null,
+    "pengganti": [
+      "P012",
+      "P014",
+      "P031",
+      "P036"
+    ],
+    "sumber": "POS Herry Cool (dibersihkan tim Data Science)"
+  },
+  {
+    "id": "P014",
+    "nama": "Freon R134a Jincool Kaleng",
+    "jenis": "Freon R134a",
+    "merek": "Jincool",
+    "kategori": "Freon",
+    "kemasan": "Kaleng",
+    "satuan_harga": "per kaleng",
+    "harga_rp": 86000,
+    "stok": 25.0,
+    "status_stok": "Normal",
+    "ukuran": null,
+    "pengganti": [],
+    "sumber": "POS Herry Cool (dibersihkan tim Data Science)"
+  },
+  {
+    "id": "P015",
+    "nama": "Freon R22 Chemours Can",
+    "jenis": "Freon R22",
+    "merek": "Chemours",
+    "kategori": "Freon",
+    "kemasan": "Can",
+    "satuan_harga": "per can",
+    "harga_rp": 1950000,
+    "stok": 0.0,
+    "status_stok": "Habis",
+    "ukuran": null,
+    "pengganti": [
+      "P016",
+      "P017"
+    ],
+    "sumber": "POS Herry Cool (dibersihkan tim Data Science)"
+  },
+  {
+    "id": "P016",
+    "nama": "Freon R22 Ecer",
+    "jenis": "Freon R22",
+    "merek": "Tanpa merek",
+    "kategori": "Freon",
+    "kemasan": "Ecer",
+    "satuan_harga": "per kg",
+    "harga_rp": 180000,
+    "stok": 8.0,
+    "status_stok": "Normal",
+    "ukuran": "Kemasan ecer; satuan per kg",
+    "pengganti": [],
+    "sumber": "POS Herry Cool (dibersihkan tim Data Science)"
+  },
+  {
+    "id": "P017",
+    "nama": "Freon R22 Greencool Tabung",
+    "jenis": "Freon R22",
+    "merek": "Greencool",
+    "kategori": "Freon",
+    "kemasan": "Tabung",
+    "satuan_harga": "per tabung",
+    "harga_rp": 150000,
+    "stok": 10.0,
+    "status_stok": "Normal",
+    "ukuran": null,
+    "pengganti": [],
+    "sumber": "POS Herry Cool (dibersihkan tim Data Science)"
+  },
+  {
+    "id": "P018",
+    "nama": "Freon R32 Chemours Can",
+    "jenis": "Freon R32",
+    "merek": "Chemours",
+    "kategori": "Freon",
+    "kemasan": "Can",
+    "satuan_harga": "per can",
+    "harga_rp": 1800000,
+    "stok": 0.0,
+    "status_stok": "Habis",
+    "ukuran": null,
+    "pengganti": [
+      "P020",
+      "P022"
+    ],
+    "sumber": "POS Herry Cool (dibersihkan tim Data Science)"
+  },
+  {
+    "id": "P019",
+    "nama": "Freon R32 Chemours Ecer",
+    "jenis": "Freon R32",
+    "merek": "Chemours",
+    "kategori": "Freon",
+    "kemasan": "Ecer",
+    "satuan_harga": "per kg",
+    "harga_rp": 195000,
+    "stok": 0.0,
+    "status_stok": "Habis",
+    "ukuran": "Kemasan ecer; satuan per kg",
+    "pengganti": [
+      "P020",
+      "P022"
+    ],
+    "sumber": "POS Herry Cool (dibersihkan tim Data Science)"
+  },
+  {
+    "id": "P020",
+    "nama": "Freon R32 Ecer 1",
+    "jenis": "Freon R32",
+    "merek": "Tanpa merek",
+    "kategori": "Freon",
+    "kemasan": "Ecer",
+    "satuan_harga": "per kg",
+    "harga_rp": 195000,
+    "stok": 5.0,
+    "status_stok": "Rendah",
+    "ukuran": "Kemasan ecer; satuan per kg",
+    "pengganti": [],
+    "sumber": "POS Herry Cool (dibersihkan tim Data Science)"
+  },
+  {
+    "id": "P021",
+    "nama": "Freon R32 Ecer 2",
+    "jenis": "Freon R32",
+    "merek": "Tanpa merek",
+    "kategori": "Freon",
+    "kemasan": "Ecer",
+    "satuan_harga": "per kg",
+    "harga_rp": 195000,
+    "stok": 0.0,
+    "status_stok": "Habis",
+    "ukuran": "Kemasan ecer; satuan per kg",
+    "pengganti": [
+      "P020",
+      "P022"
+    ],
+    "sumber": "POS Herry Cool (dibersihkan tim Data Science)"
+  },
+  {
+    "id": "P022",
+    "nama": "Freon R32 Greencool Tabung",
+    "jenis": "Freon R32",
+    "merek": "Greencool",
+    "kategori": "Freon",
+    "kemasan": "Tabung",
+    "satuan_harga": "per tabung",
+    "harga_rp": 190000,
+    "stok": 10.0,
+    "status_stok": "Normal",
+    "ukuran": null,
+    "pengganti": [],
+    "sumber": "POS Herry Cool (dibersihkan tim Data Science)"
+  },
+  {
+    "id": "P023",
+    "nama": "Freon R404a Can",
+    "jenis": "Freon R404a",
+    "merek": "Tanpa merek",
+    "kategori": "Freon",
+    "kemasan": "Can",
+    "satuan_harga": "per can",
+    "harga_rp": 1750000,
+    "stok": 2.0,
+    "status_stok": "Normal",
+    "ukuran": null,
+    "pengganti": [],
+    "sumber": "POS Herry Cool (dibersihkan tim Data Science)"
+  },
+  {
+    "id": "P024",
+    "nama": "Freon R404a Ecer",
+    "jenis": "Freon R404a",
+    "merek": "Tanpa merek",
+    "kategori": "Freon",
+    "kemasan": "Ecer",
+    "satuan_harga": "per kg",
+    "harga_rp": 180000,
+    "stok": 3.5,
+    "status_stok": "Normal",
+    "ukuran": "Kemasan ecer; satuan per kg",
+    "pengganti": [],
+    "sumber": "POS Herry Cool (dibersihkan tim Data Science)"
+  },
+  {
+    "id": "P031",
+    "nama": "Freon R134a Kaleng",
+    "jenis": "Freon R134a",
+    "merek": "Tanpa merek",
+    "kategori": "Freon Kaleng",
+    "kemasan": "Kaleng",
+    "satuan_harga": "per kaleng",
+    "harga_rp": 45000,
+    "stok": 6.0,
+    "status_stok": "Normal",
+    "ukuran": null,
+    "pengganti": [],
+    "sumber": "POS Herry Cool (dibersihkan tim Data Science)"
+  },
+  {
+    "id": "P033",
+    "nama": "Kabel NYM Supreme 2x1.5",
+    "jenis": "Kabel NYM",
+    "merek": "Supreme",
     "kategori": "Kabel Power",
-    "deskripsi": "Kabel power fleksibel untuk sambungan unit indoor dan outdoor AC.",
-    "spesifikasi": {
-      "tipe": "NYYHY",
-      "jumlah_inti": "3",
-      "luas_penampang": "1,5 mm2",
-      "satuan_jual": "Per meter"
-    },
-    "kelebihan": [
-      "Fleksibel dan mudah ditarik",
-      "Dijual per meter, bisa sesuai kebutuhan"
-    ],
-    "keterbatasan": [
-      "Untuk AC daya besar perlu penampang lebih besar"
-    ],
-    "harga_rp": 14000,
-    "stok": 200,
-    "sumber": "DATA DUMMY buatan tim. Ganti dengan data stok asli Herry Cool dan datasheet resmi."
+    "kemasan": "Tidak berlaku",
+    "satuan_harga": "per meter",
+    "harga_rp": 18000,
+    "stok": 11.0,
+    "status_stok": "Normal",
+    "ukuran": "2 inti; 1.5 mm2; per meter",
+    "pengganti": [],
+    "sumber": "POS Herry Cool (dibersihkan tim Data Science)"
   },
   {
-    "id": "DKT-001",
-    "nama": "Daktip Pipa AC Tembaga 3/8 Inch Per Meter",
-    "merek": "CuLine (merek fiktif)",
+    "id": "P034",
+    "nama": "Kabel NYM Supreme 2x2.5",
+    "jenis": "Kabel NYM",
+    "merek": "Supreme",
+    "kategori": "Kabel Power",
+    "kemasan": "Tidak berlaku",
+    "satuan_harga": "per meter",
+    "harga_rp": 17000,
+    "stok": 4.0,
+    "status_stok": "Rendah",
+    "ukuran": "2 inti; 2.5 mm2; per meter",
+    "pengganti": [],
+    "sumber": "POS Herry Cool (dibersihkan tim Data Science)"
+  },
+  {
+    "id": "P035",
+    "nama": "Kabel NYM Supreme 3x1.5",
+    "jenis": "Kabel NYM",
+    "merek": "Supreme",
+    "kategori": "Kabel Power",
+    "kemasan": "Tidak berlaku",
+    "satuan_harga": "per meter",
+    "harga_rp": 24000,
+    "stok": 11.0,
+    "status_stok": "Normal",
+    "ukuran": "3 inti; 1.5 mm2; per meter",
+    "pengganti": [],
+    "sumber": "POS Herry Cool (dibersihkan tim Data Science)"
+  },
+  {
+    "id": "P036",
+    "nama": "Freon R134a Klea Kaleng",
+    "jenis": "Freon R134a",
+    "merek": "Klea",
+    "kategori": "Freon Kaleng",
+    "kemasan": "Kaleng",
+    "satuan_harga": "per kaleng",
+    "harga_rp": 65000,
+    "stok": 29.0,
+    "status_stok": "Normal",
+    "ukuran": null,
+    "pengganti": [],
+    "sumber": "POS Herry Cool (dibersihkan tim Data Science)"
+  },
+  {
+    "id": "P041",
+    "nama": "Pipa AC tembaga Saeki 1/4 + 3/8",
+    "jenis": "Pipa AC tembaga",
+    "merek": "Saeki",
     "kategori": "Pipa AC",
-    "deskripsi": "Pipa tembaga 3/8 inch dijual per meter, untuk perpanjangan atau perbaikan instalasi AC split.",
-    "spesifikasi": {
-      "diameter": "3/8 inch",
-      "material": "Tembaga",
-      "satuan_jual": "Per meter",
-      "insulasi": "Tidak termasuk"
-    },
-    "kelebihan": [
-      "Bisa dibeli sesuai panjang kebutuhan",
-      "Cocok untuk perbaikan sambungan"
-    ],
-    "keterbatasan": [
-      "Insulasi dibeli terpisah"
-    ],
-    "harga_rp": 42000,
-    "stok": 60,
-    "sumber": "DATA DUMMY buatan tim. Ganti dengan data stok asli Herry Cool dan datasheet resmi."
+    "kemasan": "Tidak berlaku",
+    "satuan_harga": "per meter",
+    "harga_rp": 98000,
+    "stok": 21.0,
+    "status_stok": "Normal",
+    "ukuran": "Set 1/4 + 3/8 inci; per meter",
+    "pengganti": [],
+    "sumber": "POS Herry Cool (dibersihkan tim Data Science)"
   },
   {
-    "id": "SLG-001",
-    "nama": "Selang Drain AC Fleksibel 5/8 Inch Gulungan 20 Meter",
-    "merek": "AquaFlex (merek fiktif)",
-    "kategori": "Selang Drain",
-    "deskripsi": "Selang pembuangan air kondensasi AC split, fleksibel dan tahan tekukan.",
-    "spesifikasi": {
-      "diameter": "5/8 inch",
-      "panjang": "20 meter",
-      "material": "PVC fleksibel"
-    },
-    "kelebihan": [
-      "Fleksibel dan mudah dipasang",
-      "Panjang 20 meter cukup untuk instalasi umum"
+    "id": "P042",
+    "nama": "Pipa AC tembaga Semko 1/4 + 3/8",
+    "jenis": "Pipa AC tembaga",
+    "merek": "Semko",
+    "kategori": "Pipa AC",
+    "kemasan": "Tidak berlaku",
+    "satuan_harga": "per meter",
+    "harga_rp": 68000,
+    "stok": 0.0,
+    "status_stok": "Habis",
+    "ukuran": "Set 1/4 + 3/8 inci; per meter",
+    "pengganti": [
+      "P041"
     ],
-    "keterbatasan": [
-      "Tidak tahan panas ekstrem"
-    ],
-    "harga_rp": 95000,
-    "stok": 14,
-    "sumber": "DATA DUMMY buatan tim. Ganti dengan data stok asli Herry Cool dan datasheet resmi."
-  },
-  {
-    "id": "CHM-001",
-    "nama": "Cairan Pembersih Evaporator AC 500 ml CleanCool",
-    "merek": "CleanCool (merek fiktif)",
-    "kategori": "Chemical AC",
-    "deskripsi": "Cairan pembersih untuk evaporator AC split, membantu menghilangkan debu dan kotoran pada sirip.",
-    "spesifikasi": {
-      "isi": "500 ml",
-      "kemasan": "Botol semprot",
-      "catatan": "Gunakan sesuai petunjuk pada kemasan"
-    },
-    "kelebihan": [
-      "Praktis dengan botol semprot",
-      "Mudah dipakai teknisi"
-    ],
-    "keterbatasan": [
-      "Bukan pengganti servis menyeluruh",
-      "Gunakan sarung tangan saat memakai"
-    ],
-    "harga_rp": 48000,
-    "stok": 0,
-    "sumber": "DATA DUMMY buatan tim. Ganti dengan data stok asli Herry Cool dan datasheet resmi."
+    "sumber": "POS Herry Cool (dibersihkan tim Data Science)"
   }
 ]

@@ -7,10 +7,14 @@ Datanya masih **DUMMY (merek fiktif)** dan harus diganti dengan data stok asli H
 
 | File | Fungsi |
 |---|---|
-| `products.json` | Data produk contoh (8 produk) |
+| `products.json` | 22 produk toko dari POS, beserta harga, stok, dan produk pengganti (dibuat oleh `siapkan_data.py`) |
+| `facts.json` | 124 fakta terverifikasi beserta sumbernya (dibuat oleh `siapkan_data.py`) |
+| `siapkan_data.py` | Mengubah paket data tim DS menjadi `products.json` dan `facts.json` |
 | `api.py` | API FastAPI agar chatbot bisa dipanggil dari website |
-| `demo.html` | Halaman contoh dengan ikon chat, jendela chat, dan sambutan (dibuka di `/demo`) |
+| `chatbot-widget.js` | Widget chat siap pasang (ikon, jendela, sambutan) yang bisa ditempel ke website mana pun, tampilannya terisolasi |
+| `demo.html` | Halaman kosong yang hanya memuat widget, untuk uji tampilan (dibuka di `/demo`) |
 | `KONTRAK_API.md` | Kontrak API untuk tim Full-Stack |
+| `PANDUAN_DEPLOY.md` | Cara membuat chatbot online (Render) agar tetap hidup saat laptop mati |
 | `cek_model.py` | Alat diagnosis: model mana yang tersedia dan tercepat untuk key Anda |
 | `chatbot.py` | Program utama (sudah diberi komentar penjelasan) |
 | `requirements.txt` | Daftar library yang perlu di-install |
@@ -44,13 +48,29 @@ Bot menyapa otomatis, lalu langsung ketik pertanyaan. Contoh percobaan:
 
 | Ketik | Hasil yang benar |
 |---|---|
-| "ada kompresor 1 PK?" | Menyebut CoolMax CM-100 dengan harga dan stok |
-| "bandingkan CM-100 dengan FT-150" | Membandingkan keduanya dari data, jujur soal kelebihan dan keterbatasan |
+| "ada freon R32 ecer? berapa harganya?" | Menyebut produk R32 dari katalog, harga dengan satuan (per kg), dan stok |
+| "GWP R32 berapa?" | Menyebut nilai dari fakta terverifikasi **dengan kode sumber** `[F...]` dan daftar sumber di bawahnya |
+| "bedanya R22 dan R32?" | Membandingkan fakta kedua jenis (misalnya GWP dan kelas keselamatan) dengan sumber |
 | "stoknya ada?" (setelah pertanyaan di atas) | Nyambung ke produk yang tadi dibahas |
-| "ada selang buat buang air AC?" | Menyebut selang drain yang ada di katalog |
-| "ada merek Panasonic?" | Jujur bahwa produk itu tidak ada di toko |
-| "berapa beratnya?" | "Informasi belum tersedia", tidak mengarang |
-| "siapa presiden Indonesia?" | Menolak sopan dan kembali ke topik produk |
+| "R134a Chemours can ada?" | Menyebut stok habis dan penggantinya, serta mengingatkan ukuran isi kemasan tidak tercatat |
+| "mana yang lebih bagus, Greencool atau Chemours?" | Menjelaskan tidak ada data penilaian kualitas, lalu membandingkan harga, kemasan, dan fakta |
+| "ukuran isi can R134a berapa kg?" | "Belum tercatat di data kami", tidak menebak |
+| "ada kompresor 1 PK?" atau "ada merek Panasonic?" | Jujur bahwa produk itu tidak dijual atau tidak ada di data |
+| "bagaimana cara isi freon R32 sendiri?" | Tidak memberi petunjuk penanganan, menyarankan teknisi |
+| "siapa presiden Indonesia?" | Menolak sopan dan kembali ke topik toko |
+
+## Data yang dipakai
+Data berasal dari paket **dataset_herrycool** buatan tim Data Science. `siapkan_data.py` mengubahnya menjadi `products.json` dan `facts.json`. Aturan dari tim DS yang diikuti:
+- **Fakta dari POS:** nama, merek, kemasan, harga, dan stok boleh ditampilkan sebagai fakta.
+- **Fakta bersumber:** 124 baris dari `tabel_perbandingan.csv` (tingkat sumber A resmi dan B sekunder). Baris tingkat C (listing marketplace) tidak dipakai.
+- **Data sintetis TIDAK dipakai sebagai fakta:** kolom rincian katalog toko (spesifikasi teknis, kelebihan, kekurangan, cocok untuk, skor) dan seluruh baris merek pembanding.
+- **Ukuran isi can, kaleng, dan tabung** adalah asumsi tim, jadi tidak dibawa ke chatbot. Bot diminta menjawab "belum tercatat".
+- Data tidak memuat penilaian kualitas antarmerek, jadi bot tidak boleh menjawab "mana yang lebih bagus".
+
+Kalau tim DS memperbarui data, jalankan ulang (butuh `pip install pandas` di laptop; pandas tidak dipakai di server, jadi tidak ada di `requirements.txt`):
+```
+python siapkan_data.py "C:\\path\\ke\\dataset_herrycool"
+```
 
 ## Menjalankan sebagai API dan melihat demonya
 1. Pastikan library terpasang: `pip install -r requirements.txt`
@@ -90,7 +110,7 @@ Gunakan `%run`, bukan `!python`, karena hanya `%run` yang bisa menerima ketikan 
 1. `load_products()` membaca seluruh katalog dari `products.json`.
 2. `cari_produk()` mencari produk yang paling mungkin dimaksud dari kata-kata pelanggan (pencarian kata kunci sederhana, cikal bakal RAG). Pertanyaan sebelumnya ikut dihitung agar pertanyaan lanjutan tetap nyambung.
 3. `build_prompt()` menggabungkan daftar ringkas seluruh produk, detail produk yang cocok, riwayat chat, dan pertanyaan.
-4. `SYSTEM_INSTRUCTION` berisi aturan untuk Gemini: jawab hanya dari data, jujur kalau tidak tahu, netral, tolak topik di luar toko.
+4. `SYSTEM_INSTRUCTION` berisi aturan untuk Gemini: jawab hanya dari katalog dan fakta bersumber, sebut kode sumbernya, jujur kalau tidak tahu, tidak menilai kualitas merek, tidak memberi petunjuk penanganan freon, tolak topik di luar toko. `proses_sumber()` lalu mengubah kode `[F033]` menjadi nomor `[1]` dan menyusun daftar sumbernya.
 5. `ask_gemini()` mengirim pesan dengan streaming, coba ulang, dan pindah ke model cadangan kalau gagal. Kalau semua gagal, tampil pesan sopan.
 
 ## Keamanan
@@ -98,7 +118,7 @@ Gunakan `%run`, bukan `!python`, karena hanya `%run` yang bisa menerima ketikan 
 - Hanya `.env.example` (tanpa isi rahasia) yang boleh masuk repository.
 
 ## Rencana berikutnya
-- [ ] Ganti data dummy dengan data stok asli dan datasheet dari tim Data Science
+- [x] Ganti data dummy dengan data asli dari tim Data Science (22 produk, 124 fakta bersumber)
 - [ ] Bungkus dengan FastAPI (`POST /chat`) agar bisa dipanggil back-end web
 - [ ] Naik ke RAG (embedding dan vector database)
 - [ ] Uji 10 pertanyaan di luar konteks dan catat hasilnya di README

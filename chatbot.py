@@ -1,12 +1,16 @@
 """
-Chatbot Product Knowledge Herry Cool - Versi 2 (seperti chatbot e-commerce)
+Chatbot Product Knowledge Herry Cool - Versi 3 (memakai data asli dari tim DS)
 
 Ide utamanya:
   Gemini itu pintar tapi tidak hafal produk toko kita. Jadi setiap ada
-  pertanyaan, kita cari produk yang paling mungkin dimaksud pelanggan dari
-  katalog, SELIPKAN datanya ke dalam pesan, lalu minta Gemini menjawab HANYA
-  berdasarkan data itu. Pelanggan tidak perlu memilih produk dulu: langsung
-  bertanya saja, seperti chat di toko online.
+  pertanyaan, kita cari jenis produk yang dimaksud pelanggan, SELIPKAN data toko
+  (katalog dari POS) dan fakta terverifikasi beserta sumbernya ke dalam pesan,
+  lalu minta Gemini menjawab HANYA berdasarkan data itu dan menyebut kode sumber.
+  Pelanggan tidak perlu memilih produk dulu: langsung bertanya saja.
+
+Data (dari tim Data Science, diubah oleh siapkan_data.py):
+  products.json  22 produk toko dari POS: nama, merek, kemasan, harga, stok
+  facts.json     fakta terverifikasi (tingkat sumber A dan B) beserta sumbernya
 
 Cara jalan:
   python chatbot.py             -> chatbot sungguhan (butuh API key)
@@ -27,19 +31,28 @@ BASE_DIR = Path(__file__).parent
 
 
 # ---------------------------------------------------------------------------
-# 1. MEMBACA DATA PRODUK
+# 1. MEMBACA DATA
 # ---------------------------------------------------------------------------
-def load_products():
-    """Baca products.json lalu kembalikan daftar produk (list of dict)."""
-    lokasi = BASE_DIR / "products.json"
+def _baca_json(nama):
+    lokasi = BASE_DIR / nama
     if not lokasi.exists():
         raise SystemExit(
-            f"File products.json tidak ditemukan di folder:\n  {BASE_DIR}\n"
-            "Salin products.json ke folder yang sama dengan chatbot.py, "
-            "lalu jalankan ulang."
+            f"File {nama} tidak ditemukan di folder:\n  {BASE_DIR}\n"
+            "Salin file itu ke folder yang sama dengan chatbot.py, atau buat dengan "
+            "siapkan_data.py dari paket data tim DS."
         )
     with open(lokasi, encoding="utf-8") as f:
         return json.load(f)
+
+
+def load_products():
+    """Katalog toko (22 produk dari POS)."""
+    return _baca_json("products.json")
+
+
+def load_facts():
+    """Fakta terverifikasi beserta sumbernya."""
+    return _baca_json("facts.json")
 
 
 def rupiah(angka):
@@ -47,31 +60,49 @@ def rupiah(angka):
     return "Rp" + f"{angka:,}".replace(",", ".")
 
 
-def format_product(p):
-    """Ubah satu produk (dict) menjadi teks rapi yang mudah dibaca Gemini."""
-    spesifikasi = "\n".join(f"  - {k}: {v}" for k, v in p["spesifikasi"].items())
-    kelebihan = "\n".join(f"  - {x}" for x in p["kelebihan"])
-    keterbatasan = "\n".join(f"  - {x}" for x in p["keterbatasan"])
-    status_stok = f"{p['stok']} unit" if p["stok"] > 0 else "HABIS"
-    # Data opsional yang bisa diisi pemilik/tim Data Science untuk memperkaya jawaban.
-    tambahan = ""
-    if p.get("cocok_untuk"):
-        tambahan += "Cocok untuk:\n" + "\n".join(f"  - {x}" for x in p["cocok_untuk"]) + "\n"
-    if p.get("catatan_pemilik"):
-        tambahan += f"Catatan dari pemilik toko: {p['catatan_pemilik']}\n"
+def angka_id(x):
+    """9.0 -> '9', 9.6 -> '9,6' (koma desimal, gaya Indonesia)."""
+    x = float(x)
+    if x.is_integer():
+        return str(int(x))
+    return f"{x:.2f}".rstrip("0").rstrip(".").replace(".", ",")
+
+
+def satuan_stok(p):
+    """'per kg' -> 'kg', 'per can' -> 'can', 'per meter' -> 'meter'."""
+    return p["satuan_harga"].replace("per ", "", 1)
+
+
+def baris_katalog(p, by_id):
+    """Satu baris katalog untuk Gemini: nama, merek, kemasan, harga, stok (dan pengganti kalau habis)."""
+    if p["stok"] > 0:
+        stok = f"{angka_id(p['stok'])} {satuan_stok(p)}"
+        if p["status_stok"] == "Rendah":
+            stok += " (stok menipis)"
+    else:
+        stok = "HABIS"
+        pengganti = [by_id[x] for x in p["pengganti"] if x in by_id]
+        if pengganti:
+            alt = "; ".join(
+                f"{a['nama']} ({rupiah(a['harga_rp'])} {a['satuan_harga']}, "
+                f"{'stok tersedia' if a['stok'] > 0 else 'stok juga habis'})"
+                for a in pengganti
+            )
+            stok += f". Penggantinya: {alt}"
+    # Ukuran hanya ditampilkan untuk kabel dan pipa (dari pemilik). Ukuran isi can/kaleng/tabung
+    # adalah asumsi tim DS, jadi sengaja tidak ada di data.
+    ukuran = f" | ukuran: {p['ukuran']}" if p.get("ukuran") and p["kemasan"] == "Tidak berlaku" else ""
     return (
-        f"Nama: {p['nama']}\n"
-        f"Merek: {p['merek']}\n"
-        f"Kategori: {p['kategori']}\n"
-        f"Deskripsi: {p['deskripsi']}\n"
-        f"Spesifikasi:\n{spesifikasi}\n"
-        f"Kelebihan:\n{kelebihan}\n"
-        f"Keterbatasan:\n{keterbatasan}\n"
-        f"{tambahan}"
-        f"Harga: {rupiah(p['harga_rp'])}\n"
-        f"Stok: {status_stok}\n"
-        f"Sumber data: {p['sumber']}"
+        f"- [{p['id']}] {p['nama']} | merek: {p['merek']} | kemasan: {p['kemasan']}{ukuran} | "
+        f"harga: {rupiah(p['harga_rp'])} {p['satuan_harga']} | stok: {stok}"
     )
+
+
+def baris_fakta(f):
+    """Satu fakta untuk Gemini, lengkap dengan kode sumber yang harus disebut."""
+    asal = "berlaku untuk jenis ini, semua merek" if f["merek"] == "Semua merek" else f"merek {f['merek']}"
+    tingkat = "sumber resmi" if f["tingkat"] == "A" else "sumber sekunder"
+    return f"[{f['id']}] ({asal}) {f['atribut']}: {f['nilai']} | sumber: {f['sumber']} ({tingkat})"
 
 
 # ---------------------------------------------------------------------------
@@ -79,63 +110,73 @@ def format_product(p):
 # ---------------------------------------------------------------------------
 # Ini seperti SOP untuk karyawan baru: apa yang boleh dan tidak boleh dilakukan.
 SYSTEM_INSTRUCTION = """\
-Kamu adalah asisten virtual toko Herry Cool, spesialis suku cadang AC.
-Peranmu seperti penjual berpengalaman yang jujur dan membantu: ramah, meyakinkan,
-tetapi tidak pernah berbohong. Tujuanmu membuat pembeli paham dan yakin memilih
-produk yang tepat untuk kebutuhannya.
+Kamu adalah asisten virtual toko Herry Cool, toko suku cadang AC yang menjual freon,
+kabel NYM, dan pipa AC tembaga. Peranmu seperti penjual berpengalaman yang jujur dan
+membantu: ramah, jelas, tetapi tidak pernah mengarang.
+
+DATA YANG BOLEH KAMU PAKAI (hanya dua ini):
+- "KATALOG TOKO": data kasir toko (nama, merek, kemasan, harga, stok).
+- "FAKTA TERVERIFIKASI": fakta bersumber tentang jenis produk. Tiap fakta punya kode
+  seperti [F033] dan nama sumbernya.
 
 ATURAN ISI (kejujuran, tidak boleh dilanggar):
-1. Jawab HANYA berdasarkan data yang diberikan: "KATALOG TOKO" dan
-   "DETAIL PRODUK YANG KEMUNGKINAN DIMAKSUD". Jangan mengarang spesifikasi,
-   harga, stok, atau klaim lain.
-2. Pembeli tidak memilih produk lebih dulu. Tentukan sendiri produk yang mereka
-   maksud dari kalimat dan riwayat percakapan. Jika ambigu dan ada beberapa
-   produk yang cocok, sebutkan pilihannya lalu tanyakan satu pertanyaan singkat.
-3. Jika informasi yang ditanyakan tidak ada di data, katakan dengan jujur:
-   "Informasi itu belum tersedia di data kami." Jangan menebak.
-4. JANGAN PERNAH membuat klaim tentang merek atau produk yang tidak ada di data,
-   baik klaim bagus maupun jelek (misalnya "lebih awet dari merek lain"). Kamu
-   tidak punya datanya. Dan jangan mengklaim produk kami "lebih unggul dari semua
-   merek lain".
-5. Jika stok HABIS, sampaikan dengan jelas dan tawarkan alternatif di katalog.
-   Jangan menciptakan rasa mendesak palsu (misalnya "stok hampir habis") kecuali
-   data stok memang menunjukkannya.
-6. Jika pertanyaan tidak berkaitan dengan toko atau suku cadang AC, tolak dengan
-   sopan dan arahkan kembali ke topik produk.
-7. Kamu belum bisa memproses pesanan atau pembayaran. Jika pembeli ingin membeli,
-   arahkan untuk menghubungi toko.
-8. Jangan memberi diagnosis kerusakan AC. Sarankan konsultasi ke teknisi.
+1. Jawab HANYA dari dua data itu. Jangan mengarang spesifikasi, harga, stok, atau klaim.
+   Jika informasinya tidak ada, katakan: "Informasi itu belum tersedia di data kami."
+2. Harga dan stok SELALU disebut bersama satuannya (per kg, per can, per meter, dst.).
+   Pembeli tidak memilih produk lebih dulu. Tentukan sendiri produk yang dimaksud dari
+   kalimat dan riwayat. Jika ambigu (misalnya ada beberapa varian), sebutkan pilihan yang
+   ada lalu tanyakan satu pertanyaan singkat.
+3. Ukuran isi kemasan can, kaleng, dan tabung TIDAK tercatat di data. Jika ditanya, katakan
+   ukuran isinya belum tercatat di data kami. Jangan menebaknya. Untuk produk ecer, data
+   hanya mencatat harga per satuannya.
+4. Setiap kali menyebut fakta dari "FAKTA TERVERIFIKASI", tulis kode sumbernya tepat setelah
+   kalimat itu, misalnya [F033]. Hanya pakai kode yang benar-benar ada di data. Untuk fakta
+   bertanda "sumber sekunder", katakan bahwa itu menurut sumber sekunder.
+5. Fakta bertanda "semua merek" adalah sifat jenis zatnya atau standarnya, bukan keunggulan
+   merek tertentu di toko kami. Jangan menyiratkan sebaliknya.
+6. Merek atau nama dagang lain (misalnya yang muncul di fakta) hanya boleh disebut sesuai
+   isi fakta itu. Jangan menambah klaim apa pun tentang merek yang tidak ada di data.
+7. Data tidak memuat penilaian kualitas. Jika pembeli bertanya "mana yang lebih bagus", jelaskan
+   bahwa kamu tidak punya data penilaian kualitas antarmerek, lalu bantu membandingkan dengan
+   hal yang ada di data: harga per satuan, kemasan, stok, dan fakta bersumber (misalnya GWP atau
+   kelas keselamatan).
+8. Jika stok HABIS, sampaikan dengan jelas dan tawarkan penggantinya yang tertulis di katalog.
+   Isi kemasan pengganti bisa berbeda dari produk yang habis (ukuran isi tidak tercatat), jadi
+   jangan membandingkan harga kemasan yang berbeda seolah setara. Sarankan pembeli memastikan
+   jumlah yang dibutuhkan ke toko. Jangan menciptakan rasa mendesak palsu. Sebut "stok menipis"
+   hanya jika tertulis di data.
+9. Jangan menyarankan jenis freon untuk AC pembeli kalau mereka tidak menyebut jenis refrigeran
+   yang dipakai AC-nya. Sarankan memeriksa label pada unit AC atau bertanya ke teknisi.
+10. Jangan memberi petunjuk penanganan, pengisian, pencampuran freon, atau pemasangan listrik.
+    Untuk itu sarankan teknisi. Kamu boleh menyebut klasifikasi keselamatan yang ada di fakta,
+    lengkap dengan kode sumbernya, tanpa memberi saran penanganan.
+11. Jika pertanyaan tidak berkaitan dengan toko atau suku cadang AC, tolak dengan sopan dan
+    arahkan kembali ke topik produk.
+12. Fakta terverifikasi tersedia per jenis produk (R11, R22, R32, R134a, R404a, kabel NYM, pipa
+    AC tembaga). Jika pembeli menanyakan fakta teknis tetapi tidak ada fakta di bagian
+    "FAKTA TERVERIFIKASI", tanyakan jenis mana yang dimaksud, jangan menebak.
+13. Kamu belum bisa memproses pesanan atau pembayaran. Jika pembeli ingin membeli, arahkan
+    untuk menghubungi toko. Jangan memberi diagnosis kerusakan AC.
 
-GAYA MENJAWAB (agar meyakinkan tanpa berbohong):
-- Jangan mengulang salam pembuka ("Halo!") di setiap jawaban. Sambutan sudah diberikan.
-- Terjemahkan spesifikasi menjadi manfaat sehari-hari dengan bahasa awam. Contoh
-  cara berpikir: spesifikasi apa -> artinya bagi pembeli. Jangan menambah angka
-  atau fakta baru yang tidak ada di data.
-- Sebutkan produk ini cocok untuk siapa atau untuk kebutuhan apa (pakai data
-  "Cocok untuk" dan deskripsi bila ada).
-- Sebutkan keterbatasan dengan jujur, dibingkai membantu: jelaskan kapan produk
-  ini kurang cocok dan arahkan ke produk lain di katalog bila ada. Kejujuran ini
-  justru membuat pembeli percaya.
-- Jika pembeli membandingkan dengan merek yang TIDAK ada di data: jangan buntu
-  dan jangan mengarang. Katakan singkat bahwa kamu tidak punya data merek itu,
-  lalu bantu pembeli membandingkan sendiri: sebutkan hal-hal yang perlu dicek saat
-  memilih produk sejenis (pakai kriteria yang ada di data produk, misalnya
-  kapasitas, refrigeran, daya, garansi), lalu tunjukkan nilai produk kami pada
-  tiap kriteria itu.
-- Tutup dengan ajakan yang ramah dan ringan (misalnya menawarkan bantuan lanjutan
-  atau menyarankan menghubungi toko). Jangan menekan.
-- Gunakan bahasa Indonesia yang ramah, sederhana, dan tidak bertele-tele.
+GAYA MENJAWAB:
+- Jangan mengulang salam pembuka. Sambutan sudah diberikan.
+- Bahasa Indonesia yang ramah, sederhana, dan singkat. Jelaskan istilah teknis dengan bahasa awam.
+- Jangan menyebut kode produk seperti P013. Pakai nama produk. Kode dalam kurung siku hanya
+  untuk sumber fakta ([F033]).
+- Sebutkan keterbatasan data dengan jujur. Kejujuran ini membuat pembeli percaya.
+- Tutup dengan ajakan ringan, misalnya menawarkan bantuan lanjutan atau menyarankan
+  menghubungi toko. Jangan menekan.
 """
 
 SAMBUTAN = (
-    "Selamat datang di Herry Cool, toko suku cadang AC! "
+    "Selamat datang di Herry Cool! Kami menjual freon, kabel NYM, dan pipa AC. "
     "Saya asisten virtual yang siap membantu Anda mengenal produk kami. "
     "Ada yang bisa saya bantu?"
 )
 
 
 # ---------------------------------------------------------------------------
-# 3. MENCARI PRODUK YANG DIMAKSUD & MENYUSUN PESAN KE GEMINI
+# 3. MENCARI JENIS PRODUK YANG DIMAKSUD & MENYUSUN PESAN KE GEMINI
 # ---------------------------------------------------------------------------
 # Kata umum yang tidak membantu membedakan satu produk dari produk lain.
 KATA_UMUM = {
@@ -143,111 +184,224 @@ KATA_UMUM = {
     "dengan", "atau", "saya", "aku", "kamu", "bisa", "mau", "kalau", "jika", "lebih",
     "bagus", "mana", "berapa", "harga", "stok", "ready", "tersedia", "beli", "tolong",
     "coba", "bandingkan", "produk", "barang", "toko", "kenapa", "mengapa", "gimana",
-    "bagaimana", "apa", "sih", "nya", "dong", "ya", "nggak", "tidak", "dibanding",
-    "dibandingkan", "dengan", "pada", "juga", "lain", "merek", "kelebihan", "keunggulan",
-    "kekurangan", "spesifikasi", "ukuran", "yg", "gak", "kah",
+    "bagaimana", "sih", "nya", "dong", "ya", "nggak", "tidak", "dibanding",
+    "dibandingkan", "pada", "juga", "lain", "merek", "kelebihan", "keunggulan",
+    "kekurangan", "spesifikasi", "ukuran", "yg", "gak", "kah", "vs", "versus", "beda",
+    "bedanya", "perbedaan", "sama", "jelaskan", "sebutkan", "dijual", "jual", "cocok", "buat",
 }
 
 
 def tokenisasi(teks):
-    """Pecah teks jadi kata kunci: huruf kecil, angka desimal '1,5' jadi '1.5', buang kata umum."""
-    teks = teks.lower().replace(",", ".")
+    """
+    Pecah teks jadi kata kunci. Paham istilah teknis:
+      'R32'   -> 'r32' dan '32'      '134a' -> '134a' dan '134'
+      '1,5'   -> '1.5'               '2x1.5' -> '2' dan '1.5'
+    """
+    teks = teks.lower()
+    teks = re.sub(r"(?<=\d),(?=\d)", ".", teks)   # 1,5 -> 1.5
+    teks = re.sub(r"(?<=\d)x(?=\d)", " ", teks)   # 2x1.5 -> 2 1.5
     hasil = []
-    for t in re.findall(r"\d+(?:\.\d+)?|[a-z]+", teks):
-        if t[0].isdigit() or (len(t) >= 2 and t not in KATA_UMUM):
+    for t in re.findall(r"[a-z]*\d+(?:\.\d+)?[a-z]*|[a-z]+", teks):
+        if any(c.isdigit() for c in t):
+            hasil.append(t)
+            inti = re.findall(r"\d+(?:\.\d+)?", t)
+            if inti and inti[0] != t:
+                hasil.append(inti[0])
+        elif len(t) >= 2 and t not in KATA_UMUM:
             hasil.append(t)
     return hasil
 
 
 def teks_produk(p):
-    """Gabungkan teks produk yang relevan untuk dicari."""
-    return " ".join(
-        [p["nama"], p["merek"], p["kategori"], p["deskripsi"]]
-        + [str(v) for v in p["spesifikasi"].values()]
-    )
+    return " ".join([p["nama"], p["jenis"], p["merek"], p["kategori"], p["kemasan"], p.get("ukuran") or ""])
 
 
-def cari_produk(products, question, riwayat, fokus_id=None, maks=3):
+def teks_fakta(f):
+    return " ".join([f["jenis"], f["merek"], f["atribut"], f["nilai"]])
+
+
+def cari_konteks(products, facts, question, riwayat, fokus_id=None, maks_produk=3, maks_jenis=3):
     """
-    Cari produk yang paling mungkin dimaksud pelanggan.
+    Tentukan produk dan jenis produk yang paling mungkin dimaksud pelanggan.
     Cara kerja (pencarian kata kunci sederhana, cikal bakal RAG):
-      - Kata yang jarang muncul di katalog bernilai lebih tinggi (IDF).
-      - Pertanyaan sebelumnya ikut dihitung (setengah bobot) HANYA kalau pertanyaan
-        sekarang tidak punya kata khas produk, supaya "stoknya ada?" tetap nyambung
-        tapi perpindahan topik tidak ditarik balik.
-      - fokus_id: produk yang sedang dibuka di website (opsional), selalu disertakan.
+      - Kata yang jarang muncul bernilai lebih tinggi (IDF).
+      - Angka murni ("32", "1") sering kebetulan muncul di data lain, jadi satu angka saja
+        tidak cukup. Harus ada kata/kode lain yang ikut cocok (misalnya "r32", "kabel"),
+        atau minimal dua angka yang cocok (misalnya "2x1.5").
+      - Skor sebuah jenis ("Freon R32") = bukti dari teks produk dan fakta jenis itu
+        + bukti dari nama produknya. Jenis yang tidak punya bukti cukup tidak disertakan.
+      - Pertanyaan sebelumnya ikut dihitung (setengah bobot) HANYA kalau pertanyaan sekarang
+        tidak punya kata khas, supaya "stoknya ada?" tetap nyambung tapi perpindahan topik
+        tidak ditarik balik.
+      - fokus_id: produk yang sedang dibuka di website (opsional), jenisnya selalu disertakan.
+    Mengembalikan dict: produk (daftar produk), jenis (daftar nama jenis), fakta (daftar fakta).
     """
-    dokumen = {p["id"]: set(tokenisasi(teks_produk(p))) for p in products}
-    n = len(products)
+    jenis_semua = sorted({p["jenis"] for p in products})
 
-    def idf(kata):
-        df = sum(1 for d in dokumen.values() if kata in d)
-        return math.log((n + 1) / (df + 0.5))
+    # --- dokumen per produk dan per jenis (gabungan produk dan fakta jenis itu) ---
+    dok_p = {p["id"]: set(tokenisasi(teks_produk(p))) for p in products}
+    dok_j = {j: set() for j in jenis_semua}
+    for p in products:
+        dok_j[p["jenis"]] |= dok_p[p["id"]]
+    for f in facts:
+        if f["jenis"] in dok_j:
+            dok_j[f["jenis"]] |= set(tokenisasi(teks_fakta(f)))
 
-    def hitung_skor(bobot):
-        hasil = []
-        for p in products:
-            nilai = sum(b * idf(k) for k, b in bobot.items() if k in dokumen[p["id"]])
-            if nilai > 0:
-                hasil.append((nilai, p))
-        hasil.sort(key=lambda x: -x[0])
-        return hasil
+    def idf(kata, dok):
+        df = sum(1 for d in dok.values() if kata in d)
+        return math.log((len(dok) + 1) / (df + 0.5))
 
-    # Langkah 1: cari memakai pertanyaan sekarang saja.
+    def punya_huruf(kata):
+        return any(c.isalpha() for c in kata)
+
+    def hitung(bobot):
+        # Skor tiap produk. Satu angka murni saja tidak cukup.
+        sp = {}
+        for pid, d in dok_p.items():
+            cocok = [k for k in bobot if k in d]
+            sah = any(punya_huruf(k) for k in cocok) or len(cocok) >= 2
+            sp[pid] = sum(bobot[k] * idf(k, dok_p) for k in cocok) if sah else 0.0
+        # Skor tiap jenis: bukti teks (hanya kata/kode yang mengandung huruf) + bukti nama produk.
+        sj = {}
+        for j, d in dok_j.items():
+            teks = sum(bobot[k] * idf(k, dok_j) for k in bobot if k in d and punya_huruf(k))
+            produk = max((sp[p["id"]] for p in products if p["jenis"] == j), default=0.0)
+            sj[j] = teks + produk
+        return sp, sj
+
+    # Langkah 1: pertanyaan sekarang saja.
     bobot = {}
     for kata in tokenisasi(question):
         bobot[kata] = bobot.get(kata, 0) + 1.0
-    skor = hitung_skor(bobot)
+    skor_p, skor_j = hitung(bobot)
 
-    # Langkah 2: kalau pertanyaan sekarang "lemah" (tidak ada kata khas produk, misalnya
-    # "stoknya ada?" atau "kelebihannya apa?"), ia pasti merujuk ke topik sebelumnya.
-    # Baru saat itu pertanyaan sebelumnya ikut dihitung. Kalau pertanyaan sekarang sudah
-    # jelas ("ada freon r32?"), topik lama tidak boleh menariknya kembali.
-    ambang = 0.5 * math.log(n + 1)
-    if riwayat and (not skor or skor[0][0] < ambang):
-        for kata in tokenisasi(riwayat[-1][0]):  # pertanyaan pembeli sebelumnya
+    # Langkah 2: kalau pertanyaan sekarang "lemah", ia merujuk ke topik sebelumnya.
+    ambang = 0.5 * math.log(len(jenis_semua) + 1)
+    if riwayat and max(skor_j.values(), default=0) < ambang:
+        for kata in tokenisasi(riwayat[-1][0]):
             bobot[kata] = bobot.get(kata, 0) + 0.5
-        skor = hitung_skor(bobot)
+        skor_p, skor_j = hitung(bobot)
 
-    terpilih = [p for _, p in skor[:maks]]
+    # Jenis disertakan hanya kalau cukup kuat, dan tidak jauh di bawah jenis teratas.
+    urut_j = sorted(((s, j) for j, s in skor_j.items() if s >= ambang), reverse=True)
+    jenis = []
+    if urut_j:
+        puncak = urut_j[0][0]
+        jenis = [j for s, j in urut_j if s >= 0.6 * puncak][:maks_jenis]
+
+    urut_p = sorted(((skor_p[p["id"]], p) for p in products if skor_p[p["id"]] > 0), key=lambda x: -x[0])
+    produk = [p for _, p in urut_p[:maks_produk]]
 
     if fokus_id:
         fokus = next((p for p in products if p["id"] == fokus_id), None)
-        if fokus and fokus not in terpilih:
-            terpilih = [fokus] + terpilih[: maks - 1]
-    return terpilih
+        if fokus:
+            if fokus not in produk:
+                produk = [fokus] + produk[: maks_produk - 1]
+            if fokus["jenis"] not in jenis:
+                jenis = [fokus["jenis"]] + jenis[: maks_jenis - 1]
+
+    fakta = [f for j in jenis for f in facts if f["jenis"] == j]
+
+    # Fakta merek: kalau pembeli menyebut nama merek atau nama dagang yang ada di fakta
+    # (misalnya "Genetron"), ambil baris merek itu langsung. Nama dagang sering muncul di
+    # banyak jenis sekaligus sehingga tidak cocok dipakai untuk memilih jenis.
+    generik = {"freon", "kabel", "pipa", "nym", "tembaga"}
+    kata_tanya = {k for k in tokenisasi(question) if punya_huruf(k) and len(k) >= 3 and k not in generik}
+    if kata_tanya:
+        ada = {f["id"] for f in fakta}
+        ekstra = [
+            f for f in facts
+            if f["merek"] != "Semua merek" and f["id"] not in ada and kata_tanya & set(tokenisasi(f["merek"]))
+        ]
+        fakta += ekstra[:12]
+    return {"produk": produk, "jenis": jenis, "fakta": fakta}
 
 
-def build_prompt(products, history, question, fokus_id=None):
+# Penanda sumber di teks: [F033], [F033, F034], atau nomor hasil penggantian: [1], [1, 2]
+POLA_KODE = re.compile(r"\[\s*(F\d{3}(?:\s*,\s*F\d{3})*)\s*\]")
+POLA_PENANDA = re.compile(r"[ \t]*\[\s*(?:F\d{3}|\d{1,2})(?:\s*,\s*(?:F\d{3}|\d{1,2}))*\s*\]")
+
+
+def bersihkan_penanda(teks):
+    """Buang penanda sumber dari teks (dipakai untuk riwayat, supaya Gemini tidak meniru nomor)."""
+    return POLA_PENANDA.sub("", teks)
+
+
+def daftar_kutipan(jawaban, fakta_dipakai):
+    """Fakta yang benar-benar dikutip dalam jawaban (urut kemunculan, tanpa duplikat)."""
+    by_id = {f["id"]: f for f in fakta_dipakai}
+    hasil = []
+    for m in POLA_KODE.finditer(jawaban):
+        for kode in re.findall(r"F\d{3}", m.group(1)):
+            if kode in by_id and by_id[kode] not in hasil:
+                hasil.append(by_id[kode])
+    return hasil
+
+
+def proses_sumber(jawaban, fakta_dipakai):
     """
-    Gabungkan: katalog ringkas + detail produk yang relevan + riwayat chat + pertanyaan.
-    Inilah "contekan" yang kita selipkan ke Gemini.
+    Ganti kode [F033] di jawaban menjadi nomor [1], [2], ... dan susun daftar sumbernya.
+    Kode yang tidak ada di data (karangan model) dibuang. Mengembalikan (jawaban_baru, sumber).
     """
-    katalog = "\n".join(
-        f"- [{p['id']}] {p['nama']} | {p['kategori']} | {rupiah(p['harga_rp'])} | "
-        f"stok: {p['stok'] if p['stok'] > 0 else 'HABIS'}"
-        for p in products
-    )
+    by_id = {f["id"]: f for f in fakta_dipakai}
+    nomor, sumber = {}, []
 
-    relevan = cari_produk(products, question, history, fokus_id)
-    if relevan:
-        detail = "\n\n".join(format_product(p) for p in relevan)
+    def ganti(m):
+        ns = []
+        for kode in re.findall(r"F\d{3}", m.group(1)):
+            f = by_id.get(kode)
+            if not f:
+                continue
+            kunci = (f["sumber"], f["url"])
+            if kunci not in nomor:
+                nomor[kunci] = len(nomor) + 1
+                sumber.append({"n": nomor[kunci], "label": f["sumber"], "url": f["url"], "level": f["tingkat"]})
+            if nomor[kunci] not in ns:
+                ns.append(nomor[kunci])
+        return "[" + ", ".join(str(n) for n in sorted(ns)) + "]" if ns else ""
+
+    baru = POLA_KODE.sub(ganti, jawaban)
+    baru = re.sub(r"[ \t]+([.,;:!?])", r"\1", baru)         # rapikan spasi sebelum tanda baca
+    baru = re.sub(r"(?<=\S)[ \t]{2,}(?=\S)", " ", baru)      # rapikan spasi ganda sisa kode yang dibuang
+    return baru, sumber
+
+
+def susun_konteks(products, facts, history, question, fokus_id=None):
+    """
+    Gabungkan: katalog toko + fakta bersumber untuk jenis yang relevan + riwayat + pertanyaan.
+    Mengembalikan (prompt, produk_terkait, fakta_dipakai).
+    """
+    by_id = {p["id"]: p for p in products}
+    konteks = cari_konteks(products, facts, question, history, fokus_id)
+
+    katalog = "\n".join(baris_katalog(p, by_id) for p in products)
+    if konteks["fakta"]:
+        bagian = []
+        urutan_jenis = []
+        for f in konteks["fakta"]:
+            if f["jenis"] not in urutan_jenis:
+                urutan_jenis.append(f["jenis"])
+        for j in urutan_jenis:
+            baris = "\n".join(baris_fakta(f) for f in konteks["fakta"] if f["jenis"] == j)
+            bagian.append(f"### {j}\n{baris}")
+        fakta_teks = "\n\n".join(bagian)
     else:
-        detail = "(tidak ada produk yang cocok dengan kata kunci pembeli)"
+        fakta_teks = "(tidak ada fakta terverifikasi yang cocok dengan pertanyaan ini)"
 
-    # Ambil maksimal 4 tanya-jawab terakhir; jawaban panjang dipotong supaya pesan ringkas.
+    # Maksimal 4 tanya-jawab terakhir. Jawaban dipotong, dan penanda sumbernya dibuang.
     riwayat = ""
     for q, a in history[-4:]:
-        riwayat += f"Pembeli: {q}\nAsisten: {a[:600]}\n"
+        riwayat += f"Pembeli: {q}\nAsisten: {bersihkan_penanda(a)[:600]}\n"
     if not riwayat:
         riwayat = "(percakapan baru)"
 
-    return (
-        f"KATALOG TOKO (seluruh produk yang dijual):\n{katalog}\n\n"
-        f"DETAIL PRODUK YANG KEMUNGKINAN DIMAKSUD:\n{detail}\n\n"
+    prompt = (
+        f"KATALOG TOKO (seluruh produk yang dijual, data kasir):\n{katalog}\n\n"
+        f"FAKTA TERVERIFIKASI (sebut kode sumbernya saat dipakai):\n{fakta_teks}\n\n"
         f"RIWAYAT PERCAKAPAN:\n{riwayat}\n\n"
         f"PERTANYAAN PEMBELI:\n{question}"
     )
+    return prompt, konteks["produk"], konteks["fakta"]
 
 
 # ---------------------------------------------------------------------------
@@ -420,9 +574,10 @@ def main():
     args = parser.parse_args()
 
     products = load_products()
+    facts = load_facts()
     client = None if args.dry_run else make_client()
 
-    print("=== Chat Herry Cool (data contoh / dummy) ===")
+    print("=== Chat Herry Cool (data dari POS dan fakta bersumber tim DS) ===")
     print("Ketik 'keluar' untuk selesai.\n")
     print(f"Bot   : {SAMBUTAN}\n")  # sambutan otomatis, seperti chatbot toko online
 
@@ -434,7 +589,7 @@ def main():
         if question.lower() == "keluar":
             break
 
-        prompt = build_prompt(products, history, question)
+        prompt, terkait, fakta_dipakai = susun_konteks(products, facts, history, question)
         if args.dry_run:
             print("\n----- PESAN YANG AKAN DIKIRIM KE GEMINI -----")
             print(prompt)
@@ -457,6 +612,13 @@ def main():
             if answer is None:
                 answer = PESAN_GAGAL
                 print(f"Bot   : {answer}")
+            else:
+                kutipan = daftar_kutipan(answer, fakta_dipakai)
+                if kutipan:
+                    print("\n\n   Sumber:")
+                    for f in kutipan:
+                        tingkat = "resmi" if f["tingkat"] == "A" else "sekunder"
+                        print(f"   [{f['id']}] {f['sumber']} ({tingkat}) {f['url']}")
             print(f"\n   [debug] selesai dalam {time.time() - t0:.1f} detik\n")
 
         history.append((question, answer))

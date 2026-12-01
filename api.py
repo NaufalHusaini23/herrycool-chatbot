@@ -56,6 +56,7 @@ API_TOKEN = os.getenv("API_TOKEN", "")
 ENABLE_DEMO = os.getenv("ENABLE_DEMO", "1") == "1"
 
 PRODUCTS = chatbot.load_products()
+FACTS = chatbot.load_facts()
 _client = None
 _client_lock = threading.Lock()
 
@@ -141,17 +142,33 @@ class ChatRequest(BaseModel):
 class ProdukTerkait(BaseModel):
     id: str
     name: str
-    price_rp: int
-    stock: int
+    price_rp: int = Field(description="Harga dalam rupiah, untuk SATU satuan (lihat price_unit)")
+    price_unit: str = Field(description="Satuan harga, misalnya 'per kg', 'per can', 'per meter'")
+    stock: float = Field(description="Jumlah stok, bisa pecahan (misalnya 9.6). Satuannya sama dengan stock_unit")
+    stock_unit: str = Field(description="Satuan stok, misalnya 'kg', 'can', 'meter'")
+    stock_status: str = Field(description="Normal, Rendah, atau Habis")
+
+
+class Sumber(BaseModel):
+    n: int = Field(description="Nomor sumber, sama dengan penanda [n] di dalam answer")
+    label: str = Field(description="Nama sumber")
+    url: str = Field(description="Tautan sumber (bisa kosong)")
+    level: Literal["A", "B"] = Field(description="A = sumber resmi, B = sumber sekunder")
 
 
 class ChatResponse(BaseModel):
-    answer: str = Field(description="Jawaban bot (boleh berisi **tebal** dan daftar berpoin)")
+    answer: str = Field(
+        description="Jawaban bot (boleh berisi **tebal** dan daftar berpoin). Fakta bersumber ditandai [1], [2], ..."
+    )
     status: Literal["ok", "unavailable"] = Field(
         description="ok = berhasil. unavailable = layanan AI sedang gangguan (answer berisi pesan untuk pelanggan)"
     )
     related_products: list[ProdukTerkait] = Field(
         description="Produk yang kemungkinan dimaksud, bisa ditampilkan sebagai kartu produk"
+    )
+    sources: list[Sumber] = Field(
+        default_factory=list,
+        description="Sumber untuk penanda [n] di dalam answer. Kosong kalau jawaban tidak mengutip fakta",
     )
 
 
@@ -217,10 +234,18 @@ def pasangan_riwayat(history):
     return pasangan
 
 
-def produk_terkait(riwayat, message, product_id):
+def ke_produk_terkait(produk):
     return [
-        ProdukTerkait(id=p["id"], name=p["nama"], price_rp=p["harga_rp"], stock=p["stok"])
-        for p in chatbot.cari_produk(PRODUCTS, message, riwayat, product_id)
+        ProdukTerkait(
+            id=p["id"],
+            name=p["nama"],
+            price_rp=p["harga_rp"],
+            price_unit=p["satuan_harga"],
+            stock=p["stok"],
+            stock_unit=chatbot.satuan_stok(p),
+            stock_status=p["status_stok"],
+        )
+        for p in produk
     ]
 
 
@@ -239,9 +264,15 @@ def demo():
     return FileResponse(BASE_DIR / "demo.html")
 
 
+@app.get("/chatbot-widget.js", include_in_schema=False)
+def widget():
+    # File widget aman dibuka siapa saja (tidak berisi rahasia), jadi tidak ikut dimatikan ENABLE_DEMO.
+    return FileResponse(BASE_DIR / "chatbot-widget.js", media_type="application/javascript")
+
+
 @app.get("/health", summary="Cek apakah layanan hidup")
 def health():
-    return {"status": "ok", "mode": "mock" if MOCK_MODE else "live", "product_count": len(PRODUCTS)}
+    return {"status": "ok", "mode": "mock" if MOCK_MODE else "live", "product_count": len(PRODUCTS), "fact_count": len(FACTS)}
 
 
 @app.get("/greeting", response_model=SambutanResponse, summary="Teks sambutan saat jendela chat dibuka")
@@ -261,7 +292,8 @@ def chat(req: ChatRequest, request: Request):
     batasi_laju(request)
 
     riwayat = pasangan_riwayat(req.history)
-    terkait = produk_terkait(riwayat, req.message, req.product_id)
+    prompt, produk, fakta_dipakai = chatbot.susun_konteks(PRODUCTS, FACTS, riwayat, req.message, req.product_id)
+    terkait = ke_produk_terkait(produk)
 
     if MOCK_MODE:
         nama = terkait[0].name if terkait else "(tidak ada produk yang cocok)"
@@ -271,16 +303,19 @@ def chat(req: ChatRequest, request: Request):
             related_products=terkait,
         )
 
-    prompt = chatbot.build_prompt(PRODUCTS, riwayat, req.message, req.product_id)
     potongan = []
     jawaban = chatbot.ask_gemini(get_client(), prompt, potongan.append)
 
     if jawaban is None:
         return ChatResponse(answer=chatbot.PESAN_GAGAL, status="unavailable", related_products=[])
 
+    # Ganti kode [F033] dari Gemini menjadi nomor [1], dan siapkan daftar sumbernya.
+    # Kode yang tidak ada di data (karangan model) dibuang.
+    jawaban, sumber = chatbot.proses_sumber(jawaban, fakta_dipakai)
+
     # chatbot.py menandai jawaban yang putus di tengah lewat on_chunk. Di API, beri tahu
     # pelanggan dengan jelas (teks tanda itu sendiri tidak ikut dikirim).
     if any(chatbot.PENANDA_TERPOTONG in t for t in potongan):
         jawaban += "\n\n(Jawaban terpotong karena gangguan koneksi. Silakan kirim ulang pertanyaan Anda.)"
 
-    return ChatResponse(answer=jawaban, status="ok", related_products=terkait)
+    return ChatResponse(answer=jawaban, status="ok", related_products=terkait, sources=sumber)
